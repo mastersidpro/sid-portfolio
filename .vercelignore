@@ -1,0 +1,4 @@
+AGENTS.md
+README.md
+*.pdf
+!public/docs/Sid_CV.pdf

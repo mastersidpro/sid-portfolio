@@ -1,0 +1,56 @@
+/* Keep Tailwind's reset below component rules even when this chunk loads first. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border-radius: 0.35rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .button:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .button svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .primary {
+    background: var(--primary);
+    color: var(--bg);
+  }
+  .primary:hover {
+    background: var(--accent);
+  }
+  .outline {
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+  .outline:hover {
+    border-color: var(--accent);
+  }
+  .outline:hover,
+  .ghost:hover {
+    background: var(--paper);
+  }
+  .regular {
+    height: 3rem;
+    padding-inline: 1.25rem;
+  }
+  .small {
+    height: 2.5rem;
+    padding-inline: 1rem;
+  }
+  .icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+}

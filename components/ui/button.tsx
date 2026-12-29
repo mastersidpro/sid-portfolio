@@ -3,20 +3,19 @@ import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2.5 rounded-full font-semibold text-sm cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-[18px]",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-background hover:bg-accent",
-        outline: "border border-current/25 hover:border-accent hover:bg-surface",
-        ghost: "hover:bg-surface",
-      },
-      size: { default: "h-12 px-5", sm: "h-10 px-4", icon: "size-11" },
+import styles from "./button.module.css";
+
+const buttonVariants = cva(styles.button, {
+  variants: {
+    variant: {
+      default: styles.primary,
+      outline: styles.outline,
+      ghost: styles.ghost,
     },
-    defaultVariants: { variant: "default", size: "default" },
+    size: { default: styles.regular, sm: styles.small, icon: styles.icon },
   },
-);
+  defaultVariants: { variant: "default", size: "default" },
+});
 
 export function Button({
   className,

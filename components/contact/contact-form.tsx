@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+import { CheckCircle2, LoaderCircle } from "lucide-react";
 import { motion } from "motion/react";
 import styles from "./contact-form.module.css";
 import { ContactFormFields, type FieldErrors } from "./contact-form-fields";
@@ -123,7 +124,7 @@ export function ContactForm() {
         preparation.current ??= prepareForm();
       }}
       onSubmit={submit}
-      className={`${styles.form} min-w-0 self-start rounded-3xl border border-line p-5 sm:p-7`}
+      className={styles.form}
     >
       <div hidden aria-hidden="true">
         <label>
@@ -132,7 +133,7 @@ export function ContactForm() {
         </label>
       </div>
       <div className={styles.header}>
-        <h3 className="text-2xl font-semibold tracking-tight">New message</h3>
+        <h3>New message</h3>
         <svg
           className={styles.flight}
           viewBox="0 0 128 40"
@@ -146,7 +147,9 @@ export function ContactForm() {
             strokeLinecap="round"
             strokeWidth="1.6"
           />
-          <Send x="99" y="2" width="26" height="26" strokeWidth={1.8} />
+          <svg x="99" y="2" width="26" height="26">
+            <use href="/interface-icons.svg#send" />
+          </svg>
         </svg>
       </div>
       <ContactFormFields
@@ -162,12 +165,8 @@ export function ContactForm() {
             setErrors((previous) => ({ ...previous, [name]: undefined }));
         }}
       />
-      <div className="grid text-center">
-        <Button
-          type="submit"
-          disabled={busy}
-          className={`${styles.submit} w-full rounded-xl text-base`}
-        >
+      <div className={styles.actions}>
+        <Button type="submit" disabled={busy} className={styles.submit}>
           {busy ? "Sending…" : retry ? "Try again" : "Send message"}
           {busy ? (
             <LoaderCircle
@@ -175,10 +174,10 @@ export function ContactForm() {
               className="motion-safe:animate-spin"
             />
           ) : (
-            <Send aria-hidden="true" />
+            <Icon name="send" />
           )}
         </Button>
-        <div role="status" className="text-sm text-accent">
+        <div role="status">
           {busy && <span className="sr-only">Sending your message</span>}
           {status === "sent" && (
             <motion.span
@@ -194,7 +193,7 @@ export function ContactForm() {
         {retry && (
           <div
             role="alert"
-            className="mt-4 text-sm text-red-700 dark:text-red-300"
+            className="mt-4 text-sm text-danger"
           >
             {retryHint ||
               (status === "unconfirmed"

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { ArrowUpRight } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+
 import { BrandLink, SectionLinks } from "@/components/site-navigation";
 import { ContactFooter } from "@/components/contact-footer";
 import { LexiWidget } from "@/components/lexi/lexi-widget";
@@ -11,10 +12,11 @@ import { Button } from "@/components/ui/button";
 import {
   HeaderLink,
   Providers,
-  ThemeSwitch,
   MobileMenu,
   MenuLink,
 } from "@/components/controls";
+import styles from "@/components/site-navigation.module.css";
+import { ThemeSwitch } from "@/components/theme-switch";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,9 +31,9 @@ export const metadata: Metadata = {
 
 function ContactLink() {
   return (
-    <Button asChild size="sm" className="talk-link shrink-0">
+    <Button asChild size="sm" className="talk-link">
       <HeaderLink href="/#contact">
-        Let’s talk <ArrowUpRight aria-hidden="true" />
+        Let’s talk <Icon name="outward" />
       </HeaderLink>
     </Button>
   );
@@ -46,20 +48,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body id="top">
         <Providers>
-          <a
-            className="sr-only focus:not-sr-only focus:fixed top-2 left-2 z-50 bg-background"
-            href="#main"
-          >
+          <a className="skip not-focus:sr-only" href="#main">
             Skip to content
           </a>
-          <header className="sticky top-0 z-30 border-b border-line bg-background/95 backdrop-blur">
-            <div className="wrap flex h-18 md:h-20 items-center gap-2 md:gap-4">
+          <header className={styles.header}>
+            <div className={`wrap ${styles.bar}`}>
               <BrandLink placement="header" />
-              <nav className="hidden md:flex gap-9 text-sm font-medium mr-auto">
+              <nav>
                 <SectionLinks />
               </nav>
               <ThemeSwitch />
-              <div className="hidden md:flex">
+              <div className={styles.action}>
                 <ContactLink />
               </div>
               <MobileMenu>

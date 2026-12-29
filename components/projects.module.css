@@ -15,7 +15,7 @@
 .filters button {
   padding-block: 0.7rem;
   border-bottom: 2px solid transparent;
-  color: var(--secondary);
+  color: var(--muted);
   font-weight: 500;
   font-size: clamp(0.75rem, 3.5vw, 0.875rem);
   cursor: pointer;
@@ -29,14 +29,14 @@
   width: 100%;
   gap: 0.5rem;
   padding-block: 0.7rem;
-  color: var(--secondary);
-  border-bottom: 1px solid var(--secondary);
+  color: var(--muted);
+  border-bottom: 1px solid var(--muted);
 }
 .search input {
   min-width: 0;
   flex: 1;
   font-size: 0.875rem;
-  color: var(--ink);
+  color: var(--foreground);
 }
 .search:focus-within {
   color: var(--accent);
@@ -85,8 +85,8 @@
 }
 .gallery,
 .preview {
-  background-color: var(--paper);
-  border: 1px solid var(--rule);
+  background-color: var(--card);
+  border: 1px solid var(--border);
   border-radius: 0.5rem 2rem;
 }
 .gallery {
@@ -102,7 +102,7 @@
   height: auto;
   border: 3px solid var(--device-frame);
   border-radius: 1rem;
-  box-shadow: 0 8px 18px rgb(2 25 19 / 22%);
+  box-shadow: var(--elevation);
 }
 .preview {
   pointer-events: none;
@@ -113,7 +113,7 @@
   height: clamp(12rem, 22vw, 14rem);
   padding-top: 1rem;
   background-image: radial-gradient(
-    color-mix(in srgb, var(--accent) 24%, transparent) 1px,
+    color-mix(in srgb, var(--accent) 14%, transparent) 1px,
     transparent 1px
   );
   background-size: 14px 14px;
@@ -175,7 +175,7 @@
     background: radial-gradient(
       22rem circle at calc(var(--pointer-x, 0.5) * 100%)
         calc(var(--pointer-y, 0.5) * 100%),
-      color-mix(in srgb, var(--primary) 15%, transparent),
+      color-mix(in srgb, var(--primary) 6%, transparent),
       transparent
     );
     opacity: 0;
@@ -183,6 +183,13 @@
   }
   .project:is(:hover, :focus-within)::before {
     opacity: 1;
+  }
+  .preview {
+    transition: border-color 180ms, background-color 180ms;
+  }
+  .project:is(:hover, :focus-within) .preview {
+    border-color: var(--primary);
+    background-color: var(--secondary);
   }
   .preview img {
     transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -196,4 +203,21 @@
   .project:is(:hover, :focus-within) .preview img:last-child {
     transform: translate(10px, -6px) rotate(5deg);
   }
+}
+
+.project + .project {
+  border-top: 1px solid var(--border);
+}
+.project h3 {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+}
+.project > div > p {
+  margin-top: 0.75rem;
+}
+.stack {
+  font-size: 0.875rem;
+}
+.more {
+  margin-top: 1rem;
 }

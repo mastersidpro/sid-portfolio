@@ -34,8 +34,8 @@ function Message({
     <div
       className={
         visitor
-          ? "ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-background"
-          : "w-fit max-w-[94%] rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-3"
+          ? "ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-primary-foreground"
+          : "w-fit max-w-[94%] rounded-2xl rounded-bl-sm border border-border bg-card px-4 py-3"
       }
     >
       <span className="sr-only">{visitor ? "You" : "Lexi"}: </span>
@@ -51,7 +51,7 @@ function Typing() {
   return (
     <div
       role="status"
-      className="flex w-fit items-center gap-1 rounded-2xl rounded-bl-sm bg-surface px-4 py-3 text-muted"
+      className="flex w-fit items-center gap-1 rounded-2xl rounded-bl-sm bg-card px-4 py-3 text-muted"
     >
       <span className="mr-1 text-xs">Lexi is typing</span>
       {[0, 1, 2].map((index) => (
@@ -125,7 +125,7 @@ export function Conversation({ history, pending, error, onSelect }: Props) {
       {error && (
         <div
           role="alert"
-          className="mt-3 text-sm text-red-700 dark:text-red-300"
+          className="mt-3 text-sm text-danger"
         >
           {error}
         </div>
@@ -139,7 +139,7 @@ export function Conversation({ history, pending, error, onSelect }: Props) {
             <button
               key={question}
               onClick={() => onSelect(question)}
-              className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-line px-3 py-2 text-left leading-5 transition-colors hover:border-accent hover:bg-primary/10"
+              className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-border px-3 py-2 text-left leading-5 transition-colors hover:border-accent hover:bg-secondary"
             >
               <Icon
                 size={16}

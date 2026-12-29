@@ -1,5 +1,4 @@
-import { ArrowUpRight, Mail, Phone, type LucideIcon } from "lucide-react";
-import { SiTelegram, SiViber, SiWhatsapp } from "react-icons/si";
+import { Icon, type IconName } from "../ui/icon";
 import { profile } from "@/data/portfolio";
 import { CopyContact } from "../controls";
 
@@ -14,25 +13,22 @@ const messagingApps = [
   {
     name: "Viber",
     href: `viber://chat?number=${encodeURIComponent(messagingNumber)}`,
-    icon: SiViber,
-    color: "text-violet-700 dark:text-violet-400",
+    icon: "viber",
   },
   {
     name: "WhatsApp",
     href: `https://wa.me/${messagingNumber.slice(1)}`,
-    icon: SiWhatsapp,
-    color: "text-green-700 dark:text-green-400",
+    icon: "whatsapp",
   },
   {
     name: "Telegram",
     href: `https://t.me/${messagingNumber}`,
-    icon: SiTelegram,
-    color: "text-sky-700 dark:text-sky-400",
+    icon: "telegram",
   },
-];
+] as const;
 
 type ContactRowProps = {
-  icon: LucideIcon;
+  icon: IconName;
   label: string;
   copyLabel: string;
   protocol: "mailto" | "tel";
@@ -40,7 +36,7 @@ type ContactRowProps = {
 };
 
 function ContactRow({
-  icon: Icon,
+  icon,
   label,
   copyLabel,
   protocol,
@@ -51,12 +47,12 @@ function ContactRow({
   return (
     <div data-reveal className={styles.row}>
       <dt>
-        <Icon size={16} aria-hidden="true" /> {label}
+        <Icon name={icon} size={16} /> {label}
       </dt>
       <dd>
         <a href={`${protocol}:${destination}`}>
           {value}
-          {phone && <ArrowUpRight size={18} aria-hidden="true" />}
+          {phone && <Icon name="outward" size={18} />}
         </a>
         <CopyContact value={destination} label={copyLabel} />
       </dd>
@@ -68,14 +64,14 @@ export function ContactMethods() {
   return (
     <dl className={styles.methods}>
       <ContactRow
-        icon={Mail}
+        icon="email"
         label="Email"
         copyLabel="Copy email"
         protocol="mailto"
         value={profile.email}
       />
       <ContactRow
-        icon={Phone}
+        icon="phone"
         label="Call"
         copyLabel="Copy call number"
         protocol="tel"
@@ -84,16 +80,15 @@ export function ContactMethods() {
       <div data-reveal className={styles.messaging}>
         <dt className="sr-only">Messaging apps</dt>
         <dd>
-          {messagingApps.map(({ name, href, icon: Icon, color }) => (
+          {messagingApps.map(({ name, href, icon }) => (
             <a
               key={name}
               href={href}
               aria-label={`Message me on ${name}`}
-              className={color}
             >
-              <Icon size={22} aria-hidden="true" />
+              <Icon name={icon} size={22} />
               <span>{name}</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <Icon name="outward" size={15} />
             </a>
           ))}
         </dd>

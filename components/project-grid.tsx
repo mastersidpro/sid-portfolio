@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+
 import { Button } from "@/components/ui/button";
 import type { ProjectCard } from "@/data/case-studies";
 import { trackPointer } from "./pointer-light";
@@ -13,11 +14,10 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
   const gridId = useId();
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? projects : projects.slice(0, initialCount);
-  const Arrow = expanded ? ArrowUp : ArrowDown;
 
   return (
     <div>
-      <ul id={gridId} className="divide-y divide-line">
+      <ul id={gridId}>
         {visible.map(
           ({ title, stack, slug, role, overview, category, screens }) => (
             <li
@@ -28,18 +28,19 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
               {screens && <ProjectScreens screens={screens} preview />}
               <div>
                 <span className={styles.category}>{category}</span>
-                <h3 className="mt-1 text-2xl">
+                <h3>
                   <Link href={"/work/" + slug} className={styles.link}>
                     {title}
-                    <ArrowUpRight
-                      aria-hidden="true"
+                    <Icon
+                      name="outward"
+
                       size={20}
                       className={styles.arrow}
                     />
                   </Link>
                 </h3>
-                {screens && <p className="mt-3">{overview}</p>}
-                <p className="mt-3 text-sm">
+                {screens && <p>{overview}</p>}
+                <p className={styles.stack}>
                   {stack.length ? stack.slice(0, 4).join(" · ") : role}
                 </p>
               </div>
@@ -56,12 +57,12 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
           aria-controls={gridId}
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="mt-4"
+          className={styles.more}
         >
           {expanded
             ? "Show fewer projects"
             : "View all " + projects.length + " projects"}
-          <Arrow aria-hidden="true" />
+          <Icon name={expanded ? "up" : "down"} />
         </Button>
       )}
     </div>

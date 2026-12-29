@@ -1,14 +1,13 @@
+import { Icon } from "@/components/ui/icon";
 import {
   BriefcaseBusiness,
   Check,
-  ChevronDown,
   CodeXml,
   FolderKanban,
   Handshake,
   HelpCircle,
   MessagesSquare,
   PencilLine,
-  Tag,
 } from "lucide-react";
 import { Select } from "radix-ui";
 
@@ -70,7 +69,7 @@ export function SubjectSelect({
   disabled,
   invalid,
 }: Props) {
-  const Icon = subjects.find((subject) => subject.label === value)?.icon ?? Tag;
+  const SubjectIcon = subjects.find((subject) => subject.label === value)?.icon;
   return (
     <Select.Root
       required
@@ -82,16 +81,15 @@ export function SubjectSelect({
         id={id}
         aria-invalid={invalid}
         aria-describedby={invalid ? id + "-error" : undefined}
-        className="cursor-pointer disabled:cursor-wait group"
       >
-        <Icon size={17} aria-hidden="true" className="shrink-0 text-accent" />
+        {SubjectIcon ? (
+          <SubjectIcon size={17} aria-hidden="true" />
+        ) : (
+          <Icon name="topic" size={17} />
+        )}
         <Select.Value placeholder="Select a subject" />
         <Select.Icon asChild>
-          <ChevronDown
-            size={18}
-            aria-hidden="true"
-            className="ml-auto shrink-0 text-muted motion-safe:transition-transform group-data-[state=open]:rotate-180"
-          />
+          <Icon name="expand" size={18} />
         </Select.Icon>
       </Select.Trigger>
       <Select.Portal>
@@ -99,14 +97,14 @@ export function SubjectSelect({
           position="popper"
           sideOffset={6}
           collisionPadding={12}
-          className="z-50 max-h-[var(--radix-select-content-available-height)] w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-line bg-surface text-foreground shadow-xl"
+          className="z-50 max-h-[var(--radix-select-content-available-height)] w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-panel"
         >
           <Select.Viewport className="p-1">
             {subjects.map(({ label, icon: OptionIcon }) => (
               <Select.Item
                 key={label}
                 value={label}
-                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm outline-none select-none data-highlighted:bg-primary/15 data-[state=checked]:text-accent"
+                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm outline-none select-none data-highlighted:bg-secondary data-[state=checked]:text-accent"
               >
                 <OptionIcon
                   size={16}

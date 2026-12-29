@@ -3,7 +3,7 @@
   container-type: inline-size;
 }
 .methods > div + div {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--border);
   padding-top: 1.25rem;
 }
 .row {
@@ -19,7 +19,7 @@
 .row dt {
   margin-bottom: 0.25rem;
   font-size: 0.875rem;
-  color: var(--secondary);
+  color: var(--muted);
 }
 .row dd {
   flex-wrap: wrap;
@@ -38,18 +38,19 @@
   gap: 0.5rem;
 }
 .messaging a {
+  color: var(--accent);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
   padding: 0.875rem 0;
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 2px solid var(--border);
   transition:
     background-color 180ms,
     border-color 180ms;
 }
 .messaging span {
-  color: var(--ink);
+  color: var(--foreground);
   font-size: clamp(0.75rem, 3.5cqi, 0.875rem);
   font-weight: 600;
 }
@@ -68,5 +69,20 @@
   }
   .messaging svg:last-child {
     display: block;
+  }
+}
+
+.copy[data-copied="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 39.99rem) {
+  .copy {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+  .copyLabel {
+    display: none;
   }
 }

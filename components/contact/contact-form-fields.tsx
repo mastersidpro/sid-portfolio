@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AtSign, UserRound } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 import { motion } from "motion/react";
 import { contactLimits } from "@/lib/validations/contact-limits";
 import type { ContactFields } from "@/lib/validations/contact.schema";
@@ -20,7 +20,7 @@ type FieldProps = {
 function Field({ id, label, error, hint, children }: FieldProps) {
   return (
     <div className={styles.field}>
-      <div className="flex items-baseline justify-between gap-2">
+      <div className={styles.label}>
         <label htmlFor={id}>{label}</label>
         {hint}
       </div>
@@ -29,7 +29,7 @@ function Field({ id, label, error, hint, children }: FieldProps) {
         <div
           role="alert"
           id={id + "-error"}
-          className="mt-1 text-sm text-red-700 dark:text-red-300"
+          className="mt-1 text-sm text-danger"
         >
           {error}
         </div>
@@ -43,14 +43,14 @@ const textFields = [
     name: "name",
     label: "Full Name",
     type: "text",
-    icon: UserRound,
+    icon: "name",
     placeholder: "Your name",
   },
   {
     name: "email",
     label: "Email Address",
     type: "email",
-    icon: AtSign,
+    icon: "address",
     placeholder: "you@example.com",
   },
 ] as const;
@@ -94,7 +94,7 @@ export function ContactFormFields({
 
   return (
     <div className={styles.fields}>
-      {textFields.map(({ name, label, icon: Icon, type, placeholder }) => (
+      {textFields.map(({ name, label, icon, type, placeholder }) => (
         <Field
           key={name}
           id={"contact-" + name}
@@ -102,7 +102,7 @@ export function ContactFormFields({
           error={errors[name]}
         >
           <div className={styles.control}>
-            <Icon size={17} aria-hidden="true" />
+            <Icon name={icon} size={17} />
             <input
               {...inputProps(name)}
               type={type}
@@ -145,7 +145,8 @@ export function ContactFormFields({
         error={errors.message}
         hint={
           <span
-            className={`font-mono text-xs tabular-nums ${messageLength === contactLimits.message ? "text-accent" : "text-muted"}`}
+            className={styles.counter}
+            data-full={messageLength === contactLimits.message}
           >
             {messageLength.toLocaleString("en-US")} /{" "}
             {contactLimits.message.toLocaleString("en-US")}

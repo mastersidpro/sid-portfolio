@@ -1,13 +1,12 @@
 .form {
+  min-width: 0;
+  align-self: start;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem 2rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
   container-type: inline-size;
-  background:
-    radial-gradient(
-      ellipse 65% 10rem at 95% 0%,
-      color-mix(in srgb, var(--primary) 14%, transparent),
-      transparent
-    ),
-    var(--bg);
-  box-shadow: 0 12px 40px -24px rgb(0 0 0 / 22%);
+  background: var(--background);
+  box-shadow: var(--elevation);
 }
 
 .header {
@@ -16,7 +15,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--border);
 }
 
 .flight {
@@ -64,7 +63,7 @@
   position: absolute;
   top: 1rem;
   left: 0.875rem;
-  color: var(--secondary);
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -73,9 +72,9 @@
   min-width: 0;
   display: block;
   padding: 0.75rem 0.875rem;
-  border: 1px solid color-mix(in srgb, var(--secondary) 52%, transparent);
+  border: 1px solid var(--control-border);
   border-radius: 0.875rem;
-  background-color: var(--paper);
+  background-color: var(--card);
   font-size: 1rem;
   line-height: 1.5rem;
   transition:
@@ -101,11 +100,11 @@
 
 .field ::placeholder,
 .field [data-placeholder] {
-  color: var(--secondary);
+  color: var(--muted);
 }
 
 .field :is(input, textarea, button):hover {
-  border-color: var(--secondary);
+  border-color: var(--muted);
 }
 
 .field :is(input, textarea, button):is(:focus, [data-state="open"]) {
@@ -115,7 +114,7 @@
 }
 
 .field :is(input, textarea, button)[aria-invalid="true"] {
-  border-color: var(--color-red-500);
+  border-color: var(--danger);
 }
 
 .control:focus-within > svg,
@@ -141,4 +140,54 @@
   .submit:enabled:is(:hover, :focus-visible) svg {
     translate: 3px -3px;
   }
+}
+
+.header h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+.label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.counter {
+  font:
+    0.75rem var(--font-geist-mono),
+    monospace;
+  color: var(--muted);
+}
+.counter[data-full="true"] {
+  color: var(--accent);
+}
+.field button {
+  cursor: pointer;
+}
+.field button:disabled {
+  cursor: wait;
+}
+.field button svg {
+  flex: none;
+  color: var(--accent);
+}
+.field button svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  transition: rotate 200ms;
+}
+.field button[data-state="open"] svg:last-child {
+  rotate: 180deg;
+}
+.actions {
+  display: grid;
+  text-align: center;
+}
+.actions [role="status"] {
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+.submit {
+  width: 100%;
+  font-size: 1rem;
 }

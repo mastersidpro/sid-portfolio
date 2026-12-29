@@ -1,5 +1,7 @@
+import styles from "./site-navigation.module.css";
 import Image from "next/image";
-import { Download } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+
 import { profile } from "@/data/portfolio";
 import { HeaderLink, MenuLink } from "./controls";
 import { Button } from "./ui/button";
@@ -20,15 +22,10 @@ export function SectionLinks({ mobile = false }: { mobile?: boolean }) {
 }
 
 export function BrandLink({ placement }: { placement: "header" | "footer" }) {
-  const header = placement === "header";
   return (
     <HeaderLink
       href="/#top"
-      className={
-        header
-          ? "mr-auto flex items-center gap-2.5 text-xl font-bold tracking-[-0.045em]"
-          : "inline-flex items-center gap-3 text-lg font-bold tracking-tight text-foreground no-underline"
-      }
+      className={placement === "header" ? styles.brand : styles.signature}
     >
       <Image src="/icon.svg" width={36} height={36} alt="" unoptimized />
       <span>{profile.name}</span>
@@ -39,11 +36,11 @@ export function BrandLink({ placement }: { placement: "header" | "footer" }) {
 export function DownloadCV({ asButton = false }: { asButton?: boolean }) {
   const link = (
     <a href={profile.cv} download>
-      Download CV{asButton && <Download aria-hidden="true" />}
+      Download CV{asButton && <Icon name="download" />}
     </a>
   );
   return asButton ? (
-    <Button asChild variant="outline" className="max-sm:px-3">
+    <Button asChild variant="outline">
       {link}
     </Button>
   ) : (

@@ -17,7 +17,7 @@ export default function LegalLayout({
           <ArrowLeft size={16} aria-hidden="true" /> Back to portfolio
         </Link>
         {children}
-        <p className="mt-10 border-t border-line pt-6">
+        <p className="mt-10 border-t border-border pt-6">
           Questions? Email{" "}
           <a
             className="break-words text-accent underline underline-offset-4"

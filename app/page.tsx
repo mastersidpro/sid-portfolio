@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowDown, Clock3, MapPin } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+
 import { DownloadCV } from "@/components/site-navigation";
 import { ManilaTime } from "@/components/controls";
 import { PortraitFrame } from "@/components/pointer-light";
@@ -17,23 +18,21 @@ export default function Home() {
     <div className="wrap">
       <section className="hero" id="about">
         <div className="hero-copy">
-          <h1 className="mb-9 font-bold">
+          <h1>
             Full-stack
             <br />
             <span className={styles.headline}>
-              developer<span className="text-accent">.</span>
+              developer<span>.</span>
               <svg aria-hidden="true" viewBox="0 0 260 14" fill="currentColor">
                 <path d="M1 11C59 0 171-3 247 5Q266 8 256 10C181 4 76 8 9 13Z" />
               </svg>
             </span>
           </h1>
-          <p className="max-w-[32rem] text-pretty text-lg lg:text-xl">
-            {profile.intro}
-          </p>
-          <div className="mt-8 flex gap-3">
-            <Button asChild className="max-sm:px-3">
+          <p>{profile.intro}</p>
+          <div className="hero-actions">
+            <Button asChild>
               <a href="#work">
-                View work <ArrowDown />
+                View work <Icon name="down" />
               </a>
             </Button>
             <DownloadCV asButton />
@@ -50,7 +49,6 @@ export default function Home() {
                 alt="Sid Bernadas outdoors with rolling hills behind him"
                 preload
                 sizes="(min-width: 1180px) 410px, (min-width: 768px) 37vw, (min-width: 520px) 410px, 84vw"
-                className="aspect-[4/3] w-full object-cover object-[50%_38%] md:aspect-[10/9]"
               />
               <svg
                 aria-hidden="true"
@@ -75,13 +73,12 @@ export default function Home() {
                 <path pathLength="1" d="M25 70Q61 57 113 59" />
               </svg>
             </div>
-            <div className="flex items-center justify-between gap-1 px-1 pt-3 pb-1 text-xs font-medium text-muted sm:px-2 sm:text-sm">
-              <span className="flex items-center gap-1.5">
-                <MapPin size={15} className="text-accent" /> Based in Bulacan,
-                PH
+            <div className={styles.caption}>
+              <span>
+                <Icon name="location" size={15} /> Based in Bulacan, PH
               </span>
-              <span className="flex items-center gap-1.5">
-                <Clock3 size={14} className="text-accent" /> <ManilaTime />
+              <span>
+                <Icon name="clock" size={14} /> <ManilaTime />
               </span>
             </div>
           </div>

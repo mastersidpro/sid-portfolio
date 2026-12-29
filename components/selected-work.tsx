@@ -3,7 +3,8 @@
 import { PortfolioSection } from "./portfolio-section";
 import styles from "./projects.module.css";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
+
 import type { ProjectCard } from "@/data/case-studies";
 import { ProjectGrid } from "./project-grid";
 
@@ -45,7 +46,7 @@ export function SelectedWork({ projects }: { projects: ProjectCard[] }) {
             ))}
           </div>
           <label className={styles.search}>
-            <Search size={17} aria-hidden="true" />
+            <Icon name="search" size={17} />
             <input
               type="search"
               aria-label="Search by project or technology"

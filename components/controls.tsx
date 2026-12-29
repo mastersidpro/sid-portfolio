@@ -1,36 +1,28 @@
 "use client";
 
+import contactStyles from "./contact/contact-methods.module.css";
+import styles from "./site-navigation.module.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 import { Dialog } from "radix-ui";
 import { motion, MotionConfig } from "motion/react";
-import { ThemeProvider, useTheme } from "next-themes";
-import { Menu, Moon, Sun, X, Copy, Check } from "lucide-react";
+import { ThemeProvider } from "next-themes";
+import { Icon } from "@/components/ui/icon";
+import { X, Check } from "lucide-react";
 import { Button } from "./ui/button";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark">
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
-  );
-}
-
-export function ThemeSwitch() {
-  const { resolvedTheme, setTheme } = useTheme();
-  return (
-    <Button
-      size="icon"
-      variant="ghost"
-      aria-label="Toggle light and dark mode"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-    >
-      <motion.span whileTap={{ scale: 0.85 }}>
-        <Moon className="dark:hidden" />
-        <Sun className="hidden dark:block" />
-      </motion.span>
-    </Button>
   );
 }
 
@@ -42,16 +34,16 @@ export function MobileMenu({ children }: { children: ReactNode }) {
       <Dialog.Trigger asChild>
         <Button
           ref={trigger}
-          className="md:hidden"
+          className={styles.menu}
           size="icon"
           variant="ghost"
           aria-label="Open menu"
         >
-          <Menu />
+          <Icon name="menu" />
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/30" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-overlay" />
         <Dialog.Content
           asChild
           aria-describedby={undefined}
@@ -110,7 +102,13 @@ export function MenuLink({
   );
 }
 
-export function CopyContact({ value, label }: { value: string; label: string }) {
+export function CopyContact({
+  value,
+  label,
+}: {
+  value: string;
+  label: string;
+}) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
@@ -134,7 +132,7 @@ export function CopyContact({ value, label }: { value: string; label: string }) 
       <Button
         variant="outline"
         size="sm"
-        className="max-sm:size-11 max-sm:p-0 data-[copied=true]:border-accent/60 data-[copied=true]:text-accent"
+        className={contactStyles.copy}
         onClick={copy}
         aria-label={label}
         title={label}
@@ -146,11 +144,18 @@ export function CopyContact({ value, label }: { value: string; label: string }) 
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 420, damping: 17 }}
         >
-          {copied ? <Check /> : <Copy />}
+          {copied ? <Check /> : <Icon name="copy" />}
         </motion.span>
-        <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
+        <span className={contactStyles.copyLabel}>
+          {copied ? "Copied" : "Copy"}
+        </span>
       </Button>
-      <span role="status" className={status === "failed" ? "basis-full text-sm text-muted" : "sr-only"}>
+      <span
+        role="status"
+        className={
+          status === "failed" ? "basis-full text-sm text-muted" : "sr-only"
+        }
+      >
         {copied && "Copied to clipboard"}
         {status === "failed" && "Select the text and copy it manually."}
       </span>
@@ -161,8 +166,11 @@ export function CopyContact({ value, label }: { value: string; label: string }) 
 export function ScrollEffects() {
   useEffect(() => {
     // Native view timelines also handle cards added after filtering.
-    if (CSS.supports("animation-timeline: view()") &&
-        CSS.supports("animation-range: entry 0% entry 50%")) return;
+    if (
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: entry 0% entry 50%")
+    )
+      return;
 
     const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let disposed = false;
@@ -231,5 +239,5 @@ export function ManilaTime() {
     return () => clearInterval(timer);
   }, []);
 
-  return <span className="min-w-[8ch]">{time}</span>;
+  return <span>{time}</span>;
 }

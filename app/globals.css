@@ -1,45 +1,81 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-:root {
-  --device-frame: #09231e;
-}
+
 :root,
-.dark {
-  --bg: #091e1a;
-  --paper: #102b25;
-  --primary: #39cf9f;
-  --accent: #50e1ae;
-  --ink: #f1f8ef;
-  --secondary: #b2ccc2;
-  --rule: #305049;
-}
 .light {
-  --bg: #faf9f3;
-  --paper: #ffffff;
-  --primary: #076b55;
-  --accent: #075942;
-  --ink: #091e1a;
-  --secondary: #415d54;
-  --rule: #d2dbd2;
+  color-scheme: light;
+  --background: #F5F8F5;
+  --foreground: #172B20;
+  --card: #FFFFFF;
+  --secondary: #EAF1EB;
+  --primary: #16865D;
+  --primary-hover: #0F6B49;
+  --muted: #53665A;
+  --border: #DCE6DE;
+
+  /* The darker emerald keeps small links legible on pale surfaces. */
+  --accent: var(--primary-hover);
+  --primary-foreground: var(--card);
+  --danger: #AC2636;
+  --shadow: rgb(11 18 14 / 12%);
+  --overlay: rgb(11 18 14 / 35%);
 }
+
+.dark {
+  color-scheme: dark;
+  --background: #0B120E;
+  --foreground: #E7F2EA;
+  --card: #121D16;
+  --secondary: #19271E;
+  --primary: #52D69A;
+  --primary-hover: #75E5B0;
+  --muted: #A0B2A5;
+  --border: #293A2F;
+
+  --accent: var(--primary);
+  --primary-foreground: var(--background);
+  --danger: #FFA8A8;
+  --shadow: rgb(0 0 0 / 28%);
+  --overlay: rgb(0 0 0 / 55%);
+}
+
+:root {
+  --control-border: color-mix(in srgb, var(--muted) 80%, var(--card));
+  --device-frame: #0B120E;
+  --photo-ink: #FFFFFF;
+  --photo-shade: rgb(11 18 14 / 80%);
+  --photo-light: rgb(255 255 255 / 10%);
+  --elevation: 0 10px 30px -10px var(--shadow);
+}
+
 @theme inline {
-  --color-background: var(--bg);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-secondary: var(--secondary);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
-  --color-foreground: var(--ink);
-  --color-line: var(--rule);
-  --color-surface: var(--paper);
-  --color-muted: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-control: var(--control-border);
+  --color-danger: var(--danger);
+  --color-overlay: var(--overlay);
+  --shadow-panel: var(--elevation);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
 @layer base {
   html {
     scroll-padding-top: 5rem;
+    background-color: var(--background);
+    accent-color: var(--primary);
   }
   body {
-    background: var(--bg);
-    color: var(--ink);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-geist-sans), sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -68,13 +104,19 @@
     letter-spacing: -0.035em;
   }
   p {
-    color: var(--secondary);
+    color: var(--muted);
     line-height: 1.6;
   }
   ::selection {
     background: var(--accent);
-    color: var(--bg);
+    color: var(--primary-foreground);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(body, header, nav, main, section, article, footer, form, div, details, p, a, button, input, textarea, dt, dd, small, span) {
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+  }
+
   nav a:hover,
   footer a:hover,
   article a:hover {
@@ -107,7 +149,7 @@
   line-height: 0.98;
 }
 .section {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--border);
   padding-block: clamp(3rem, 5vw, 5rem);
 }
 .split {
@@ -117,7 +159,7 @@
 .rows > * + * {
   margin-top: 1.7rem;
   padding-top: 1.7rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--border);
 }
 .rows h3 + p {
   margin-top: 0.5rem;
@@ -201,7 +243,9 @@
     transition:
       scale 150ms ease,
       opacity 150ms ease,
-      background-color 150ms ease;
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
   }
   [data-slot="button"]:active {
     scale: 0.97;
@@ -229,11 +273,11 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--accent);
+  background: var(--primary-hover);
   translate: 0 100%;
 }
 .talk-link:is(:hover, :focus-visible, :active) {
-  color: var(--bg);
+  color: var(--primary-foreground);
   opacity: 1;
 }
 .talk-link:is(:hover, :focus-visible, :active)::before {
@@ -267,4 +311,44 @@
   #contact dl > div:is(:hover, :focus-within) dt svg {
     rotate: -12deg;
   }
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-copy h1 {
+  margin-bottom: 2.25rem;
+  font-weight: 700;
+}
+
+.hero-copy p {
+  max-width: 32rem;
+  text-wrap: pretty;
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 39.99rem) {
+  .hero-actions a {
+    padding-inline: 0.75rem;
+  }
+}
+
+.skip:focus {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 50;
+  padding: 0.5rem;
+  background: var(--background);
 }

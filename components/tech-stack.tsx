@@ -3,14 +3,14 @@ import skillIcons from "@/data/skill-icons.json";
 import { PortfolioSection } from "./portfolio-section";
 import styles from "./tech-stack.module.css";
 
-const icons: Record<string, { icon: string; color: string }> = skillIcons;
+const icons: Record<string, { icon: string }> = skillIcons;
 
 function SkillBadge({ name }: { name: string }) {
   const badge = icons[name];
   return (
     <li>
       {badge && (
-        <svg aria-hidden="true" className={badge.color}>
+        <svg aria-hidden="true">
           <use href={`/skill-icons.svg#${badge.icon}`} />
         </svg>
       )}

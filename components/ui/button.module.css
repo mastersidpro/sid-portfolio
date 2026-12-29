@@ -25,20 +25,20 @@
 
   .primary {
     background: var(--primary);
-    color: var(--bg);
+    color: var(--primary-foreground);
   }
   .primary:hover {
-    background: var(--accent);
+    background: var(--primary-hover);
   }
   .outline {
-    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border: 1px solid var(--control-border);
   }
   .outline:hover {
     border-color: var(--accent);
   }
   .outline:hover,
   .ghost:hover {
-    background: var(--paper);
+    background: var(--secondary);
   }
   .regular {
     height: 3rem;

@@ -16,7 +16,7 @@ export function PortfolioSection({
   const titleId = id + "-title";
   return (
     <section id={id} aria-labelledby={titleId} className="section">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
+      <div className="section-heading">
         <h2 id={titleId}>{title}</h2>
         {controls}
       </div>

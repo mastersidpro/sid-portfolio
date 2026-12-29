@@ -1,0 +1,58 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--background) 95%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.bar,
+.brand,
+.signature {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 4.5rem;
+  gap: 0.5rem;
+}
+.brand,
+.signature {
+  gap: 0.625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.045em;
+}
+.brand {
+  margin-right: auto;
+  font-size: 1.25rem;
+}
+.signature {
+  width: fit-content;
+  font-size: 1.125rem;
+  letter-spacing: -0.025em;
+}
+.bar nav,
+.action {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .bar {
+    height: 5rem;
+    gap: 1rem;
+  }
+  .action,
+  .bar nav {
+    display: flex;
+  }
+  .bar nav {
+    margin-right: auto;
+    gap: 2.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .menu {
+    display: none;
+  }
+}

@@ -1,7 +1,9 @@
 "use client";
 
+import launcher from "./launcher.module.css";
 import { Dialog } from "radix-ui";
 import { motion } from "motion/react";
+import { Icon } from "@/components/ui/icon";
 import { ArrowUp, BotMessageSquare, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +35,6 @@ function BackToTop() {
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.96 }}
-      className="absolute right-0 bottom-full mb-3 grid size-12 place-items-center rounded-full border border-white/20 bg-primary text-background shadow-lg shadow-black/15 hover:bg-accent"
     >
       <ArrowUp aria-hidden="true" />
     </motion.a>
@@ -77,22 +78,21 @@ export function LexiWidget() {
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 sm:right-6 sm:bottom-6">
+      <div className={launcher.launcher}>
         {!open && <BackToTop />}
         <Dialog.Trigger asChild>
           <motion.button
             aria-label="Ask Lexi, Sid’s AI assistant"
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.96 }}
-            className="flex h-14 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-primary px-4 font-semibold tracking-tight text-background shadow-lg shadow-black/20 hover:bg-accent sm:px-5"
           >
-            <BotMessageSquare aria-hidden="true" />
-            <span className="hidden sm:inline">Ask Lexi</span>
+            <Icon name="chat" size={24} />
+            <span>Ask Lexi</span>
           </motion.button>
         </Dialog.Trigger>
       </div>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/25" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-overlay" />
         <Dialog.Content
           asChild
           onOpenAutoFocus={(event) => {
@@ -109,10 +109,10 @@ export function LexiWidget() {
             initial={{ opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed right-2 bottom-2 z-50 flex h-[min(43rem,calc(100dvh-1rem))] w-[min(26rem,calc(100vw-1rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-line bg-background text-foreground shadow-2xl sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] [container-type:size] [@media(max-height:400px)]:bottom-2 [@media(max-height:400px)]:max-h-[calc(100dvh-1rem)]"
+            className="fixed right-2 bottom-2 z-50 flex h-[min(43rem,calc(100dvh-1rem))] w-[min(26rem,calc(100vw-1rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-border bg-background text-foreground shadow-panel sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] [container-type:size] [@media(max-height:400px)]:bottom-2 [@media(max-height:400px)]:max-h-[calc(100dvh-1rem)]"
           >
-            <div className="flex shrink-0 items-center gap-3 border-b border-line bg-surface px-4 py-[clamp(0.25rem,calc(6cqh-1rem),0.75rem)]">
-              <div className="grid size-11 place-items-center [@media(max-width:300px)]:hidden rounded-2xl bg-primary text-background">
+            <div className="flex shrink-0 items-center gap-3 border-b border-border bg-card px-4 py-[clamp(0.25rem,calc(6cqh-1rem),0.75rem)]">
+              <div className="grid size-11 place-items-center [@media(max-width:300px)]:hidden rounded-2xl bg-primary text-primary-foreground">
                 <BotMessageSquare aria-hidden="true" />
               </div>
               <div className="flex-1">
@@ -140,7 +140,7 @@ export function LexiWidget() {
                     chat.clear();
                     title.current?.focus();
                   }}
-                  className="hover:bg-primary/10"
+                  className="hover:bg-secondary"
                 >
                   <RotateCcw />
                 </Button>
@@ -149,7 +149,7 @@ export function LexiWidget() {
                     size="icon"
                     variant="ghost"
                     aria-label="Close chat"
-                    className="hover:bg-primary/10"
+                    className="hover:bg-secondary"
                   >
                     <X />
                   </Button>
@@ -169,7 +169,7 @@ export function LexiWidget() {
                 send(chat.draft);
               }}
             >
-              <div className="flex items-end gap-2 rounded-3xl border border-line bg-surface p-1.5 pl-4 focus-within:border-accent">
+              <div className="flex items-end gap-2 rounded-3xl border border-control bg-card p-1.5 pl-4 focus-within:border-accent">
                 <textarea
                   ref={input}
                   aria-label="Message Lexi"

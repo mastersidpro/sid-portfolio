@@ -169,6 +169,7 @@ export const skills = {
     "Go",
     "Python",
     "FastAPI",
+    "Laravel",
     "ASP.NET",
     "Java (Java Server Page)",
   ],
@@ -195,6 +196,7 @@ export const skills = {
     "Git",
     "Cloudflare",
     "Digital Ocean",
+    "Vercel",
     "CI/CD (Familiar)",
   ],
 };

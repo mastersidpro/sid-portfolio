@@ -46,6 +46,7 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiTelegram,
+  SiVercel,
   SiVuedotjs,
 } from "react-icons/si";
 import { skills } from "@/data/portfolio";
@@ -97,6 +98,7 @@ const icons: Record<string, [IconType, string]> = {
   Git: [SiGit, "text-orange-600"],
   Cloudflare: [SiCloudflare, "text-orange-500"],
   "Digital Ocean": [SiDigitalocean, "text-blue-500"],
+  Vercel: [SiVercel, ""],
   "CI/CD (Familiar)": [GitBranch, "text-primary"],
 };
 

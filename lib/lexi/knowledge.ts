@@ -19,7 +19,7 @@ export const portfolioKnowledge = {
     skills: "/#skills",
     experience: "/#experience",
     contact: "/#contact",
-    cv: "/docs/Sid_CV.pdf",
+    cv: profile.cv,
     github: profile.socials.GitHub,
     linkedin: profile.socials.LinkedIn,
   },

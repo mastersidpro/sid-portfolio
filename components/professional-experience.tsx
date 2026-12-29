@@ -1,3 +1,4 @@
+import { PortfolioSection } from "./portfolio-section";
 import { Plus } from "lucide-react";
 import { jobs } from "@/data/portfolio";
 import { ExperienceTimeline } from "./experience-timeline";
@@ -6,14 +7,7 @@ import styles from "./professional-experience.module.css";
 
 export function ProfessionalExperience() {
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-title"
-      className="section"
-    >
-      <h2 id="experience-title" className="mb-9">
-        Experience
-      </h2>
+    <PortfolioSection id="experience" title="Experience">
       <ExperienceTimeline>
         {jobs.map((job) => (
           <li key={job.company} className={styles.entry}>
@@ -54,6 +48,6 @@ export function ProfessionalExperience() {
           </li>
         ))}
       </ExperienceTimeline>
-    </section>
+    </PortfolioSection>
   );
 }

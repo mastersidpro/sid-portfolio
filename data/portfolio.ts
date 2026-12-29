@@ -2,6 +2,7 @@ const yearsOfExperience = "6+";
 
 export const profile = {
   name: "Sid Bernadas",
+  cv: "/docs/Sid_CV.pdf",
   role: "Full-Stack Developer",
   headline: "I build the systems businesses run on.",
   intro: `With ${yearsOfExperience} years of experience, I build end-to-end digital solutions across frontend, backend, and mobile development. I create intuitive web interfaces, scalable APIs, and mobile applications that help businesses streamline operations and deliver better user experiences.`,

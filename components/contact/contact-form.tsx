@@ -1,42 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
-import {
-  AtSign,
-  CheckCircle2,
-  LoaderCircle,
-  Send,
-  UserRound,
-} from "lucide-react";
+import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
 import { motion } from "motion/react";
 import styles from "./contact-form.module.css";
-import { SubjectSelect, subjects } from "./subject-select";
+import { ContactFormFields, type FieldErrors } from "./contact-form-fields";
 import { prepareForm } from "./form-token";
 import { retryMessage } from "@/lib/retry";
 import { Button } from "@/components/ui/button";
-import { contactLimits } from "@/lib/validations/contact-limits";
 import type { ContactFields } from "@/lib/validations/contact.schema";
 
-const fields = [
-  {
-    name: "name",
-    label: "Full Name",
-    autoComplete: "name",
-    icon: UserRound,
-    placeholder: "Your name",
-  },
-  {
-    name: "email",
-    label: "Email Address",
-    autoComplete: "email",
-    icon: AtSign,
-    placeholder: "you@example.com",
-  },
-  { name: "subject", label: "Subject" },
-  { name: "message", label: "Message" },
-] as const;
-
-type FieldErrors = Partial<Record<keyof ContactFields, string>>;
 type Status = "idle" | "sending" | "sent" | "failed" | "unconfirmed";
 
 export function ContactForm() {
@@ -48,9 +21,6 @@ export function ContactForm() {
   const [messageLength, setMessageLength] = useState(0);
   const [subject, setSubject] = useState("");
   const customSubject = subject === "Other";
-  const messagePrompt = subjects.find(
-    (option) => option.label === subject,
-  )?.prompt;
   const busy = status === "sending";
   const retry = status === "failed" || status === "unconfirmed";
 
@@ -179,103 +149,19 @@ export function ContactForm() {
           <Send x="99" y="2" width="26" height="26" strokeWidth={1.8} />
         </svg>
       </div>
-      <div className={styles.fields}>
-        {fields.map((field) => {
-          const { name, label } = field;
-          const id = `contact-${name}`;
-          const error = errors[name];
-          const props = {
-            name,
-            id,
-            required: true,
-            readOnly: busy,
-            maxLength: contactLimits[name],
-            "aria-invalid": Boolean(error),
-            "aria-describedby": error ? id + "-error" : undefined,
-            onChange: () => {
-              if (status !== "idle") setStatus("idle");
-              if (error)
-                setErrors((previous) => ({ ...previous, [name]: undefined }));
-            },
-          };
-          return (
-            <div key={name} className={styles.field}>
-              <div className="flex items-baseline justify-between gap-2">
-                <label htmlFor={id}>{label}</label>
-                {name === "message" && (
-                  <span
-                    className={`font-mono text-xs tabular-nums ${messageLength === contactLimits.message ? "text-accent" : "text-muted"}`}
-                  >
-                    {messageLength.toLocaleString("en-US")} /{" "}
-                    {contactLimits.message.toLocaleString("en-US")}
-                  </span>
-                )}
-              </div>
-              {name === "subject" ? (
-                <>
-                  <SubjectSelect
-                    id={id}
-                    value={subject}
-                    disabled={busy}
-                    invalid={Boolean(error) && !customSubject}
-                    onChange={(value) => {
-                      setSubject(value);
-                      props.onChange();
-                    }}
-                  />
-                  {customSubject && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="mt-4"
-                    >
-                      <label htmlFor="contact-custom-subject">
-                        Specify your subject
-                      </label>
-                      <input
-                        {...props}
-                        id="contact-custom-subject"
-                        placeholder="What’s this about?"
-                        type="text"
-                      />
-                    </motion.div>
-                  )}
-                </>
-              ) : name === "message" ? (
-                <textarea
-                  {...props}
-                  rows={4}
-                  placeholder={
-                    messagePrompt ?? "Tell me what you have in mind…"
-                  }
-                  onInput={(event) =>
-                    setMessageLength(event.currentTarget.value.length)
-                  }
-                />
-              ) : (
-                <div className={styles.control}>
-                  <field.icon size={17} aria-hidden="true" />
-                  <input
-                    {...props}
-                    type={name === "email" ? "email" : "text"}
-                    autoComplete={field.autoComplete}
-                    placeholder={field.placeholder}
-                  />
-                </div>
-              )}
-              {error && (
-                <div
-                  role="alert"
-                  id={id + "-error"}
-                  className="mt-1 text-sm text-red-700 dark:text-red-300"
-                >
-                  {error}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <ContactFormFields
+        busy={busy}
+        errors={errors}
+        subject={subject}
+        onSubjectChange={setSubject}
+        messageLength={messageLength}
+        onMessageLengthChange={setMessageLength}
+        onEdit={(name) => {
+          if (status !== "idle") setStatus("idle");
+          if (errors[name])
+            setErrors((previous) => ({ ...previous, [name]: undefined }));
+        }}
+      />
       <div className="grid text-center">
         <Button
           type="submit"

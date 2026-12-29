@@ -1,5 +1,6 @@
 "use client";
 
+import { PortfolioSection } from "./portfolio-section";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Search } from "lucide-react";
@@ -26,9 +27,10 @@ export function SelectedWork({ projects }: { projects: ProjectCard[] }) {
   });
 
   return (
-    <section className="section" id="work" aria-labelledby="work-title">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
-        <h2 id="work-title">Selected work</h2>
+    <PortfolioSection
+      id="work"
+      title="Selected work"
+      controls={
         <div className="flex flex-wrap items-center gap-4">
           <div
             className="flex flex-wrap gap-1"
@@ -65,7 +67,8 @@ export function SelectedWork({ projects }: { projects: ProjectCard[] }) {
             />
           </label>
         </div>
-      </div>
+      }
+    >
       <p role="status" className={results.length ? "sr-only" : "mt-8"}>
         {results.length
           ? `${results.length} results`
@@ -74,6 +77,6 @@ export function SelectedWork({ projects }: { projects: ProjectCard[] }) {
       {results.length > 0 && (
         <ProjectGrid key={category + query} projects={results} />
       )}
-    </section>
+    </PortfolioSection>
   );
 }

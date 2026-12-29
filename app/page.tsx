@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowDown, Clock3, Download, MapPin } from "lucide-react";
+import { ArrowDown, Clock3, MapPin } from "lucide-react";
+import { DownloadCV } from "@/components/site-navigation";
 import { ManilaTime } from "@/components/controls";
 import { PortraitFrame } from "@/components/pointer-light";
 import { SelectedWork } from "@/components/selected-work";
@@ -30,11 +31,7 @@ export default function Home() {
                 View work <ArrowDown />
               </a>
             </Button>
-            <Button asChild variant="outline" className="max-sm:px-3">
-              <a href="/docs/Sid_CV.pdf" download>
-                Download CV <Download />
-              </a>
-            </Button>
+            <DownloadCV asButton />
           </div>
         </div>
         <PortraitFrame

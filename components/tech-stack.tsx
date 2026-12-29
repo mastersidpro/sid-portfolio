@@ -1,3 +1,4 @@
+import { PortfolioSection } from "./portfolio-section";
 import {
   CodeXml,
   CreditCard,
@@ -114,10 +115,7 @@ export function SkillBadge({ name }: { name: string }) {
 
 export function TechStack() {
   return (
-    <section id="skills" className="section" aria-labelledby="skills-title">
-      <h2 id="skills-title" className="mb-8">
-        Skills
-      </h2>
+    <PortfolioSection id="skills" title="Skills">
       <dl className="divide-y divide-line">
         {Object.entries(skills).map(([category, tools]) => (
           <div
@@ -136,6 +134,6 @@ export function TechStack() {
           </div>
         ))}
       </dl>
-    </section>
+    </PortfolioSection>
   );
 }

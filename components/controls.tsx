@@ -198,6 +198,23 @@ export function ScrollEffects() {
   return null;
 }
 
+export function CopyrightYear() {
+  const [year, setYear] = useState("Present");
+
+  useEffect(() => {
+    const calendar = new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      timeZone: "Asia/Manila",
+    });
+    const update = () => setYear(calendar.format(new Date()));
+    update();
+    window.addEventListener("focus", update);
+    return () => window.removeEventListener("focus", update);
+  }, []);
+
+  return year;
+}
+
 const manilaTime = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",

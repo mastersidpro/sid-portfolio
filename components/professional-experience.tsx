@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { jobs } from "@/data/portfolio";
+import { ExperienceTimeline } from "./experience-timeline";
 import { InlineEmphasis } from "./inline-emphasis";
 import styles from "./professional-experience.module.css";
 
@@ -13,12 +14,12 @@ export function ProfessionalExperience() {
       <h2 id="experience-title" className="mb-9">
         Experience
       </h2>
-      <ol>
-        {jobs.map((job, index) => (
+      <ExperienceTimeline>
+        {jobs.map((job) => (
           <li key={job.company} className={styles.entry}>
             <span aria-hidden="true" className={styles.progress} />
             <span className={styles.dates}>{job.dates}</span>
-            <details open={index === 0} className={styles.role}>
+            <details name="experience" className={styles.role}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-5 sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
                 <span>
                   <span className="block text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
@@ -52,7 +53,7 @@ export function ProfessionalExperience() {
             </details>
           </li>
         ))}
-      </ol>
+      </ExperienceTimeline>
     </section>
   );
 }

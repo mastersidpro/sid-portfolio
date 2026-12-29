@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowDown, Clock3, Download, MapPin } from "lucide-react";
 import { ManilaTime } from "@/components/controls";
+import { PortraitFrame } from "@/components/pointer-light";
 import { SelectedWork } from "@/components/selected-work";
 import { TechStack } from "@/components/tech-stack";
 import { Button } from "@/components/ui/button";
@@ -36,7 +37,10 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        <figure className={styles.portrait} aria-label="Profile and local time">
+        <PortraitFrame
+          className={styles.portrait}
+          aria-label="Profile and local time"
+        >
           <div className={styles.print}>
             <div className={styles.photo}>
               <Image
@@ -56,9 +60,17 @@ export default function Home() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <path d="M46 23C68 0 24 10 15 26C8 39 59 30 46 48C35 62 1 62 6 51C9 45 31 42 49 42" />
-                <path d="M62 32C47 58 66 45 76 34M68 21l2-3M91 33C88 24 68 41 74 48C81 55 108 7 103 6C96 5 75 69 112 39" />
-                <path d="M25 70Q61 57 113 59" />
+                <path
+                  pathLength="1"
+                  d="M46 23C68 0 24 10 15 26C8 39 59 30 46 48C35 62 1 62 6 51C9 45 31 42 49 42"
+                />
+                <path pathLength="1" d="M62 32C47 58 66 45 76 34" />
+                <path pathLength="1" d="M68 21l2-3" />
+                <path
+                  pathLength="1"
+                  d="M91 33C88 24 68 41 74 48C81 55 108 7 103 6C96 5 75 69 112 39"
+                />
+                <path pathLength="1" d="M25 70Q61 57 113 59" />
               </svg>
             </div>
             <div className="flex items-center justify-between gap-1 px-1 pt-3 pb-1 text-xs font-medium text-muted sm:px-2 sm:text-sm">
@@ -71,7 +83,7 @@ export default function Home() {
               </span>
             </div>
           </div>
-        </figure>
+        </PortraitFrame>
       </section>
       <SelectedWork projects={projectCards} />
       <ProfessionalExperience />

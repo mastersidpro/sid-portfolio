@@ -19,6 +19,7 @@
 }
 
 .print {
+  position: relative;
   padding: 0.65rem;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--rule));
   border-radius: 1.5rem;
@@ -56,7 +57,6 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .portrait::before,
-  .print,
   .photo img {
     transition:
       rotate 450ms ease,
@@ -65,10 +65,69 @@
   .portrait:hover::before {
     rotate: 2deg;
   }
+  .print {
+    transition:
+      rotate 450ms ease,
+      transform 400ms ease-out;
+  }
   .portrait:hover .print {
     rotate: 0deg;
+    transition-duration: 450ms, 150ms;
+    transform: perspective(900px)
+      rotateX(calc((0.5 - var(--pointer-y, 0.5)) * 12deg))
+      rotateY(calc((var(--pointer-x, 0.5) - 0.5) * 14deg));
+  }
+  .print::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at calc(var(--pointer-x, 0.5) * 100%)
+        calc(var(--pointer-y, 0.5) * 100%),
+      rgb(255 255 255 / 18%),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 350ms;
+  }
+  .portrait:hover .print::after {
+    opacity: 1;
   }
   .portrait:hover img {
     scale: 1.045;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lettering path {
+    stroke-dasharray: 1;
+    animation: sign 520ms ease-out 650ms backwards;
+  }
+  .lettering path:nth-child(2) {
+    animation-delay: 1100ms;
+    animation-duration: 180ms;
+  }
+  .lettering path:nth-child(3) {
+    animation-delay: 1280ms;
+    animation-duration: 90ms;
+  }
+  .lettering path:nth-child(4) {
+    animation-delay: 1370ms;
+    animation-duration: 420ms;
+  }
+  .lettering path:last-child {
+    animation-delay: 1790ms;
+    animation-duration: 260ms;
+  }
+}
+
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }

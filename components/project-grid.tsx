@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProjectCard } from "@/data/case-studies";
+import { trackPointer } from "./pointer-light";
 import { ProjectScreens } from "./project-screens";
 
 const initialCount = 5;
@@ -20,6 +21,7 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
           ({ title, stack, slug, role, overview, category, screens }) => (
             <li
               key={slug}
+              onPointerMove={trackPointer}
               className="project-card group relative grid items-center gap-5 py-7 first:pt-0 md:grid-cols-[2fr_3fr] md:gap-10"
             >
               {screens && <ProjectScreens screens={screens} preview />}

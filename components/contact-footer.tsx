@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { SiTelegram, SiViber, SiWhatsapp } from "react-icons/si";
 import { profile } from "@/data/portfolio";
 import { ContactForm } from "./contact/contact-form";
-import { CopyContact, HeaderLink } from "./controls";
+import { CopyContact, CopyrightYear, HeaderLink } from "./controls";
 
 function internationalNumber(number: string) {
   return number.replaceAll(" ", "").replace(/^0/, "+63");
@@ -118,8 +118,8 @@ export function ContactFooter({ links }: { links: [string, string][] }) {
       </div>
       <div className="border-t border-primary bg-background">
         <div className="wrap">
-          <div className="grid grid-cols-1 gap-10 py-12 text-sm text-muted lg:grid-cols-2 lg:py-16">
-            <div>
+          <div className="grid grid-cols-2 gap-10 py-12 text-sm text-muted md:grid-cols-[2fr_1fr_1fr] lg:py-16">
+            <div className="col-span-full md:col-auto">
               <HeaderLink
                 href="/#top"
                 className="inline-flex items-center gap-3 text-lg font-bold tracking-tight text-foreground no-underline"
@@ -164,21 +164,20 @@ export function ContactFooter({ links }: { links: [string, string][] }) {
                 </a>
               </div>
             </nav>
-          </div>
-          <div className="flex flex-col gap-3 border-t border-line pt-6 pb-24 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-            <small className="text-sm">© 2026 {profile.name}</small>
-            <nav aria-label="Legal" className="flex gap-6 sm:pr-14 xl:pr-0">
-              <Link className="py-2" href="/privacy">
-                Privacy
-              </Link>
-              <Link className="py-2" href="/cookies">
-                Cookies
-              </Link>
-              <Link className="py-2" href="/terms">
-                Terms
-              </Link>
+            <nav aria-label="Legal">
+              <h3 className="mt-1 mb-6 text-xs font-bold tracking-[0.16em] text-foreground uppercase">
+                Legal
+              </h3>
+              <div className="flex flex-col items-start gap-4">
+                <Link href="/privacy">Privacy</Link>
+                <Link href="/cookies">Cookies</Link>
+                <Link href="/terms">Terms</Link>
+              </div>
             </nav>
           </div>
+          <small className="block border-t border-line pt-6 pb-24 text-sm text-muted">
+            © 2019 - <CopyrightYear />
+          </small>
         </div>
       </div>
     </footer>

@@ -105,7 +105,7 @@ const icons: Record<string, [IconType, string]> = {
 export function SkillBadge({ name }: { name: string }) {
   const [Icon, color] = icons[name] ?? [CodeXml, "text-primary"];
   return (
-    <li className="inline-flex max-w-full items-center gap-2 rounded-3xl border border-line bg-surface px-3 py-2 text-sm font-medium">
+    <li className="skill-badge inline-flex max-w-full items-center gap-2 rounded-3xl border border-line bg-surface px-3 py-2 text-sm font-medium">
       <Icon aria-hidden="true" className={`size-5 shrink-0 ${color}`} />
       {name}
     </li>
@@ -122,6 +122,7 @@ export function TechStack() {
         {Object.entries(skills).map(([category, tools]) => (
           <div
             key={category}
+            data-reveal
             className="grid gap-3 py-5 first:pt-0 last:pb-0 md:grid-cols-[13rem_1fr] md:gap-6"
           >
             <dt className="font-semibold md:pt-2">{category}</dt>

@@ -99,6 +99,12 @@
   line-height: 1.25;
 }
 
+.roleNote {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
 .role summary small {
   display: block;
   margin-top: 0.25rem;

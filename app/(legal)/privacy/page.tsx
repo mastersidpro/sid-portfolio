@@ -1,10 +1,23 @@
-export const metadata = { title: "Privacy Policy" };
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy Policy",
+  "How Sid Bernadas’s portfolio handles contact form submissions, Ask Lexi conversations, and analytics data.",
+);
 
 export default function PrivacyPage() {
   return (
     <>
       <h1>Privacy Policy</h1>
       <p>You can browse my portfolio without creating an account.</p>
+      <h2>Analytics</h2>
+      <p>
+        I use Google Analytics 4 through Google Tag Manager to understand which
+        pages visitors view and how they interact with the portfolio. Google
+        receives information such as page URLs, browser and device details,
+        and interactions like link clicks and downloads.
+      </p>
       <h2>Contact form</h2>
       <p>
         When you submit the form, the site sends your name, email address,

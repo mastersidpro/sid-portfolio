@@ -7,9 +7,9 @@ import { HeaderLink, MenuLink } from "@/components/controls";
 import { Button } from "@/components/ui/button/button";
 
 const sections = [
-  { label: "Work", href: "/#work" },
+  { label: "Projects & Systems", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
-  { label: "Skills", href: "/#skills" },
+  { label: "Tech Skills", href: "/#skills" },
 ];
 
 export function SectionLinks({ mobile = false }: { mobile?: boolean }) {

@@ -21,19 +21,19 @@ export function SelectedWork({ projects }: { projects: ProjectCard[] }) {
   const query = normalize(search);
   const results = projects.filter((project) => {
     if (category !== "All" && project.category !== category) return false;
-    const { title, role, stack, overview } = project;
-    return [title, role, overview, ...stack].some((field) =>
+    const { title, stack, overview } = project;
+    return [title, overview, ...stack].some((field) =>
       normalize(field).includes(query),
     );
   });
 
   return (
     <PortfolioSection
-      id="work"
-      title="Selected work"
+      id="projects"
+      title="Projects & Systems"
       controls={
         <div className={styles.controls}>
-          <div className={styles.filters} role="group" aria-label="Work type">
+          <div className={styles.filters} role="group" aria-label="Project type">
             {categories.map((name) => (
               <button
                 key={name}

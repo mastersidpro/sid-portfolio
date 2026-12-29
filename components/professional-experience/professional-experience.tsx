@@ -4,6 +4,17 @@ import { ExperienceTimeline } from "@/components/experience-timeline";
 import { InlineEmphasis } from "@/components/inline-emphasis";
 import styles from "./professional-experience.module.css";
 
+function RoleTitle({ role }: { role: string }) {
+  const [title, note] = role.split(/ (\([^)]+\))$/);
+
+  return (
+    <strong>
+      {title}
+      {note && <span className={styles.roleNote}> {note}</span>}
+    </strong>
+  );
+}
+
 export function ProfessionalExperience() {
   return (
     <PortfolioSection id="experience" title="Experience">
@@ -15,7 +26,7 @@ export function ProfessionalExperience() {
             <details name="experience" className={styles.role}>
               <summary>
                 <span>
-                  <strong>{job.role}</strong>
+                  <RoleTitle role={job.role} />
                   <span>{job.company}</span>
                   <small>{job.location}</small>
                 </span>

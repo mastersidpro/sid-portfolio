@@ -1,4 +1,10 @@
-export const metadata = { title: "Terms of Use" };
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/terms",
+  "Terms of Use",
+  "Guidelines for sharing portfolio links, downloading Sid Bernadas’s CV, and reusing project materials.",
+);
 
 export default function TermsPage() {
   return (

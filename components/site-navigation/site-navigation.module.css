@@ -48,7 +48,7 @@
   }
   .bar nav {
     margin-right: auto;
-    gap: 2.25rem;
+    gap: clamp(0.75rem, 10vw - 4rem, 2.25rem);
     font-size: 0.875rem;
     font-weight: 500;
   }

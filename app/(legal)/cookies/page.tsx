@@ -1,10 +1,21 @@
-export const metadata = { title: "Cookie Policy" };
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/cookies",
+  "Cookie Policy",
+  "Learn how this portfolio uses analytics cookies, saves your theme preference, and handles Ask Lexi chat history.",
+);
 
 export default function CookiesPage() {
   return (
     <>
       <h1>Cookie Policy</h1>
-      <p>This portfolio does not set advertising or analytics cookies.</p>
+      <h2>Analytics cookies</h2>
+      <p>
+        Google Analytics may use cookies such as <code>_ga</code> to distinguish
+        visitors and measure visits across pages. You can block or delete
+        cookies in your browser settings.
+      </p>
       <h2>Theme preference</h2>
       <p>
         When you choose light or dark mode, the site saves your choice in your

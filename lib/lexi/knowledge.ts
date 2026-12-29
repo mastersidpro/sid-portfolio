@@ -15,7 +15,7 @@ export const portfolioKnowledge = {
   },
   links: {
     about: "/#about",
-    work: "/#work",
+    projects: "/#projects",
     skills: "/#skills",
     experience: "/#experience",
     contact: "/#contact",
@@ -35,14 +35,13 @@ export const portfolioKnowledge = {
     title: project.title,
     category: project.category,
     status: project.status,
-    role: project.role,
     overview: project.overview,
     work: project.work,
     decisions: project.decisions,
     challenge: project.challenge,
     result: project.result,
     stack: project.stack,
-    caseStudy: `/work/${project.slug}`,
+    caseStudy: `/projects/${project.slug}`,
     ...("website" in project
       ? { website: project.website }
       : { confidentiality: "Visuals and data are withheld under an NDA." }),

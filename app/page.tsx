@@ -10,12 +10,21 @@ import { Button } from "@/components/ui/button/button";
 import { projectCards } from "@/data/case-studies";
 import { ProfessionalExperience } from "@/components/professional-experience/professional-experience";
 import { profile } from "@/data/portfolio";
+import { ProfileStructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/site";
 import portrait from "@/public/assets/profile.jpg";
 import styles from "./portrait.module.css";
+
+export const metadata = pageMetadata(
+  "/",
+  `${profile.name} — ${profile.role}`,
+  `I build web apps, APIs, and mobile apps in ${profile.location}. Explore my work in payments, gaming, and education.`,
+);
 
 export default function Home() {
   return (
     <div className="wrap">
+      <ProfileStructuredData />
       <section className="hero" id="about">
         <div className="hero-copy">
           <h1>
@@ -31,8 +40,8 @@ export default function Home() {
           <p>{profile.intro}</p>
           <div className="hero-actions">
             <Button asChild>
-              <a href="#work">
-                View work <Icon name="down" />
+              <a href="#projects">
+                View projects <Icon name="down" />
               </a>
             </Button>
             <DownloadCV asButton />
@@ -84,7 +93,10 @@ export default function Home() {
           </div>
         </PortraitFrame>
       </section>
-      <SelectedWork projects={projectCards} />
+      {/* Keep existing bookmarks to /#work working. */}
+      <div id="work">
+        <SelectedWork projects={projectCards} />
+      </div>
       <ProfessionalExperience />
       <TechStack />
     </div>

@@ -21,7 +21,7 @@ function SkillBadge({ name }: { name: string }) {
 
 export function TechStack() {
   return (
-    <PortfolioSection id="skills" title="Skills">
+    <PortfolioSection id="skills" title="Tech Skills">
       <dl className={styles.skills}>
         {Object.entries(skills).map(([category, tools]) => (
           <div key={category} data-reveal>

@@ -19,7 +19,7 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
     <div>
       <ul id={gridId}>
         {visible.map(
-          ({ title, stack, slug, role, overview, category, screens }) => (
+          ({ title, stack, slug, overview, category, screens }) => (
             <li
               key={slug}
               onPointerMove={trackPointer}
@@ -29,20 +29,14 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
               <div>
                 <span className={styles.category}>{category}</span>
                 <h3>
-                  <Link href={"/work/" + slug} className={styles.link}>
+                  <Link href={"/projects/" + slug} className={styles.link}>
                     {title}
-                    <Icon
-                      name="outward"
-
-                      size={20}
-                      className={styles.arrow}
-                    />
                   </Link>
                 </h3>
                 {screens && <p>{overview}</p>}
-                <p className={styles.stack}>
-                  {stack.length ? stack.slice(0, 4).join(" · ") : role}
-                </p>
+                {stack.length > 0 && (
+                  <p className={styles.stack}>{stack.slice(0, 4).join(" · ")}</p>
+                )}
               </div>
               {!screens && <p>{overview}</p>}
             </li>

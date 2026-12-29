@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import { ProjectStructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/site";
 import { InlineEmphasis } from "@/components/inline-emphasis";
 import { ProjectScreens } from "@/components/project-screens";
 import { Button } from "@/components/ui/button/button";
 import { ConfidentialityNotice } from "@/components/confidentiality-notice";
 
-type Props = PageProps<"/work/[slug]">;
+type Props = PageProps<"/projects/[slug]">;
 export function generateStaticParams() {
   return caseStudies.map(({ slug }) => ({ slug }));
 }
@@ -17,7 +19,7 @@ async function getProject({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const project = await getProject(props);
-  return { title: project.title, description: project.overview };
+  return pageMetadata(`/projects/${project.slug}`, project.title, project.overview);
 }
 
 export default async function CaseStudy(props: Props) {
@@ -26,14 +28,15 @@ export default async function CaseStudy(props: Props) {
   const next = caseStudies[nextIndex];
   return (
     <article className="wrap py-14">
-      <Link className="inline-flex gap-2 items-center" href="/#work">
+      <ProjectStructuredData project={project} />
+      <Link className="inline-flex gap-2 items-center" href="/#projects">
         <ArrowLeft size={18} />
-        All work
+        Projects & Systems
       </Link>
       <h1 className="mt-14 mb-6">{project.title}</h1>
       <p className="max-w-2xl text-xl">{project.overview}</p>
       <div className="flex gap-5 flex-wrap my-8 label">
-        {project.role} · {project.status} · {project.category}
+        {project.status} · {project.category}
       </div>
       {"website" in project ? (
         <>
@@ -66,7 +69,7 @@ export default async function CaseStudy(props: Props) {
       <Link
         data-reveal
         className="inline-flex items-center gap-3 text-xl font-medium"
-        href={"/work/" + next.slug}
+        href={"/projects/" + next.slug}
       >
         Next project · {next.title}
         <ArrowRight />

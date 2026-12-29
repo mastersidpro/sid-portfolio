@@ -5,7 +5,7 @@ export const profile = {
   cv: "/docs/Sid_CV.pdf",
   role: "Full-Stack Developer",
   headline: "I build the systems businesses run on.",
-  intro: `With ${yearsOfExperience} years of experience, I build end-to-end digital solutions across frontend, backend, and mobile development. I create intuitive web interfaces, scalable APIs, and mobile applications that help businesses streamline operations and deliver better user experiences.`,
+  intro: `With ${yearsOfExperience} years of experience, I build intuitive web interfaces, scalable backend systems, and mobile applications that solve business needs and improve user experiences.`,
   location: "Norzagaray, Bulacan, Philippines",
   availability:
     "I’m open to full-time roles and contract projects, remote or hybrid.",
@@ -22,7 +22,6 @@ export const projects = [
   {
     slug: "accounting-system",
     title: "Accounting System",
-    role: "Full-Stack Developer",
     status: "Completed",
     overview:
       "An accounting platform covering general ledger, sales, purchasing, payroll, financial reporting and tax management.",
@@ -37,13 +36,13 @@ export const projects = [
       "React",
       "TypeScript",
       "Vite",
+      "Node.js",
+      "Hono",
       "Tailwind CSS",
       "shadcn/ui",
       "Radix UI",
       "TanStack",
       "Zustand",
-      "Node.js",
-      "Hono",
       "Prisma",
       "Kysely",
       "PostgreSQL",
@@ -55,7 +54,6 @@ export const projects = [
   {
     slug: "hris",
     title: "Human Resource Information System",
-    role: "Full-Stack Developer",
     status: "Completed",
     overview:
       "An HR management platform that centralizes employee records, attendance, leave, overtime, approvals and payroll workflows.",
@@ -71,10 +69,9 @@ export const projects = [
   {
     slug: "angkasangga",
     title: "Angkasangga",
-    role: "Frontend Developer",
     status: "Completed",
     overview:
-      "A mobile-friendly sign-up form for supporters of a Philippine party-list organization.",
+      "A mobile-friendly sign-up form for supporters of a party-list organization.",
     work: "I built the registration screens, forms and validation, created reusable UI components and connected the frontend to the API.",
     decisions:
       "I used reusable components for form controls and responsive layouts so the same registration flow could work across screen sizes.",
@@ -88,7 +85,7 @@ export const projects = [
 
 export const jobs = [
   {
-    role: "System Architect (Hands-On Development & Deployment)",
+    role: "Senior System Architect (Hands-On Development & Deployment)",
     company: "GenSys Technologies Corp.",
     location: "Ortigas, Pasig City",
     dates: "October 2025 – September 2026",
@@ -101,7 +98,7 @@ export const jobs = [
     ],
   },
   {
-    role: "Full Stack Developer (End of Contract)",
+    role: "Senior Full Stack Developer (End of Contract)",
     company: "Venture Protect Management & Consultancy Inc.",
     location: "Ortigas, Pasig City",
     dates: "June 2024 – August 2025",

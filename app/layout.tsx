@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Icon } from "@/components/ui/icon";
+import { Analytics } from "@/components/analytics";
 
 import { BrandLink, SectionLinks } from "@/components/site-navigation/site-navigation";
 import { ContactFooter } from "@/components/contact-footer/contact-footer";
@@ -21,12 +22,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: site,
-  title: {
-    default: profile.name + " — " + profile.role,
-    template: "%s · " + profile.name,
-  },
-  description: `${profile.intro} Based in ${profile.location}.`,
-  twitter: { card: "summary_large_image" },
+  title: `${profile.name} — ${profile.role}`,
+  authors: [{ name: profile.name }],
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
 };
 
 function ContactLink() {
@@ -72,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ContactFooter />
           <LexiWidget />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );

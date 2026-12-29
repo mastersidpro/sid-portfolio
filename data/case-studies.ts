@@ -5,7 +5,6 @@ const eduQuest = {
   slug: "eduquest-kids",
   title: "EduQuest Kids",
   category: "Personal",
-  role: "Web & Mobile Developer",
   status: "Completed",
   website: "https://eduquest-kids-weld.vercel.app/",
   overview:
@@ -42,7 +41,6 @@ const careerPilot = {
   slug: "career-pilot",
   title: "CareerPilot",
   category: "Personal",
-  role: "Web & Mobile Developer",
   status: "Website live",
   website: "https://career-pilot-website.vercel.app/",
   overview:
@@ -87,12 +85,11 @@ export const caseStudies = [
 ];
 
 export const projectCards = caseStudies.map((project) => {
-  const { slug, title, role, stack, overview, category } = project;
+  const { slug, title, stack, overview, category } = project;
   return {
     screens: "screens" in project ? project.screens : undefined,
     slug,
     title,
-    role,
     stack,
     overview,
     category,

@@ -1,4 +1,42 @@
-AGENTS.md
-README.md
+# Only upload the portfolio source, public assets and build configuration.
+/*
+!/app/
+!/components/
+!/data/
+!/lib/
+!/public/
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/postcss.config.mjs
+!/tsconfig.json
+!/vercel.json
+
+# Local utilities and backup data inside the source directories.
+/app/scripts/
+/data/professional-work copy.ts
+__tests__/
+*.test.*
+*.spec.*
+*.bak
+*.tmp
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# Keep local configuration and credentials out of nested folders too.
+.env*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Unused starter assets and private documents.
+/public/file.svg
+/public/globe.svg
+/public/next.svg
+/public/vercel.svg
+/public/window.svg
 *.pdf
-!public/docs/Sid_CV.pdf
+!/public/docs/Sid_CV.pdf

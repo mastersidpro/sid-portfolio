@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { ArrowUpRight, ArrowUp, Download } from "lucide-react";
+import { ArrowUpRight, CodeXml } from "lucide-react";
+import { ContactFooter } from "@/components/contact-footer";
+import { LexiWidget } from "@/components/lexi/lexi-widget";
 import { profile } from "@/data/portfolio";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import {
+  HeaderLink,
   Providers,
   ThemeSwitch,
   MobileMenu,
   MenuLink,
-  CopyEmail,
 } from "@/components/controls";
 import "./globals.css";
 
@@ -25,18 +26,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const links = [
+const links: [string, string][] = [
   ["Work", "/#work"],
   ["Experience", "/#experience"],
-  ["About", "/#about"],
+  ["Skills", "/#skills"],
 ];
 
-function DownloadCV() {
+function ContactLink() {
   return (
-    <Button asChild size="sm" className="shrink-0">
-      <a href="/docs/Sid_CV.pdf" download>
-        Download CV <Download aria-hidden="true" />
-      </a>
+    <Button asChild size="sm" className="talk-link shrink-0">
+      <HeaderLink href="/#contact">
+        Let’s talk <ArrowUpRight aria-hidden="true" />
+      </HeaderLink>
     </Button>
   );
 }
@@ -57,62 +58,44 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <header className="sticky top-0 z-30 border-b border-line bg-background/95 backdrop-blur">
-            <div className="wrap flex h-18 md:h-20 items-center gap-2 md:gap-6">
-              <Link
-                href="/"
-                className="mr-auto flex items-center gap-3 font-semibold tracking-tight md:text-lg"
+            <div className="wrap flex h-18 md:h-20 items-center gap-2 md:gap-4">
+              <HeaderLink
+                href="/#top"
+                className="mr-auto flex items-center gap-2.5 text-xl font-bold tracking-[-0.045em]"
               >
-                <span className="hidden min-[370px]:grid size-9 place-items-center rounded-lg bg-primary text-background tracking-tighter">
-                  IB
-                </span>
+                <CodeXml
+                  aria-hidden="true"
+                  className="text-accent"
+                  size={34}
+                  strokeWidth={3}
+                />
                 <span>{profile.name}</span>
-              </Link>
-              <nav className="hidden md:flex gap-8 text-sm font-medium">
+              </HeaderLink>
+              <nav className="hidden md:flex gap-9 text-sm font-medium mr-auto">
                 {links.map(([label, url]) => (
-                  <Link key={label} href={url}>
+                  <HeaderLink key={label} href={url}>
                     {label}
-                  </Link>
+                  </HeaderLink>
                 ))}
               </nav>
               <ThemeSwitch />
               <div className="hidden md:flex">
-                <DownloadCV />
+                <ContactLink />
               </div>
               <MobileMenu>
-                {[...links, ["Contact", "/#contact"]].map(([label, url]) => (
+                {links.map(([label, url]) => (
                   <MenuLink key={label} href={url}>
                     {label}
                   </MenuLink>
                 ))}
-                <DownloadCV />
+                <MenuLink href="/#contact">Let’s talk ↗</MenuLink>
               </MobileMenu>
             </div>
             <div aria-hidden="true" className="scroll-progress" />
           </header>
           {children}
-          <footer data-reveal className="wrap section" id="contact">
-            <h2>Let’s work together.</h2>
-            <p className="my-5">{profile.availability}</p>
-            <div className="flex flex-wrap gap-5 items-center">
-              <a
-                className="text-primary text-lg sm:text-3xl font-medium tracking-tight underline underline-offset-6"
-                href={"mailto:" + profile.email}
-              >
-                {profile.email}
-              </a>
-              <CopyEmail email={profile.email} />
-            </div>
-            <div className="mt-16 flex flex-wrap items-center gap-6 text-sm font-medium">
-              {Object.entries(profile.socials).map(([name, url]) => (
-                <a key={url} href={url}>
-                  {name} <ArrowUpRight size={16} className="inline" />
-                </a>
-              ))}
-              <a className="ml-auto" href="#top">
-                Back to top <ArrowUp size={16} className="inline" />
-              </a>
-            </div>
-          </footer>
+          <ContactFooter links={links} />
+          <LexiWidget />
         </Providers>
       </body>
     </html>

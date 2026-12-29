@@ -4,13 +4,13 @@ export const profile = {
   name: "Sid Bernadas",
   role: "Full-Stack Developer",
   headline: "I build the systems businesses run on.",
-  intro:
-    "I design and develop scalable web applications, backend systems, and business solutions using modern technologies.",
-  yearsOfExperience,
-  // experience: `${yearsOfExperience} years across frontend, APIs, databases and deployment.`,
+  intro: `With ${yearsOfExperience} years of experience, I build end-to-end digital solutions across frontend, backend, and mobile development. I create intuitive web interfaces, scalable APIs, and mobile applications that help businesses streamline operations and deliver better user experiences.`,
   location: "Norzagaray, Bulacan, Philippines",
-  availability: "Remote or hybrid · Full-time or contract",
-  email: "izidrobernadas7@gmail.com",
+  availability:
+    "I’m open to full-time roles and contract projects, remote or hybrid.",
+  email: "mastersid0216@gmail.com",
+  phone: "0945 670 4027",
+  messagingPhone: "0919 458 2413",
   socials: {
     GitHub: "https://github.com/mastersidpro",
     LinkedIn: "https://www.linkedin.com/in/sid-bernadas-8b7667269/",
@@ -24,21 +24,21 @@ export const projects = [
     role: "Full-Stack Developer",
     status: "Completed",
     overview:
-      "A platform for Philippine accounting operations that covers the general ledger, sales, purchasing, payroll, reporting and local tax needs.",
-    work: "I designed the backend architecture, database and APIs. I also built authentication, session handling, user management, shared services, frontend structure and automated tests.",
+      "An accounting platform covering general ledger, sales, purchasing, payroll, financial reporting and tax management.",
+    work: "Designed and developed frontend interfaces, reusable components, backend architecture, database schemas and APIs. Implemented authentication, session management, user management, role-based access control and automated tests.",
     decisions:
-      "I started with a shared foundation for identity and access. Sessions establish who is signed in, and role-based permissions determine which actions a user can take.",
+      "Built a shared foundation for authentication, role-based permissions, reusable frontend components and centralized state management.",
     challenge:
-      "A role alone doesn’t answer which company or branch a transaction belongs to. The design had to account for both access boundaries and financial accuracy, including what happens when only part of a transaction succeeds.",
+      "Ensuring secure company and branch-level access while maintaining financial data integrity and consistent frontend-backend integration.",
     result:
-      "The core accounting modules share a single system for authentication, session management and role-based access.",
+      "Delivered an integrated accounting platform with reusable frontend components, centralized access management and scalable backend services.",
     stack: [
       "React",
       "TypeScript",
       "Vite",
       "Tailwind CSS",
       "shadcn/ui",
-      "Radix",
+      "Radix UI",
       "TanStack",
       "Zustand",
       "Node.js",
@@ -53,19 +53,19 @@ export const projects = [
   },
   {
     slug: "hris",
-    title: "HRIS",
+    title: "Human Resource Information System",
     role: "Full-Stack Developer",
     status: "Completed",
     overview:
-      "An internal HR information system designed to replace manual processes with connected digital workflows.",
-    work: "I developed backend APIs, database queries and HR business logic. I also connected employee and organization data across modules and integrated the frontend with the APIs.",
+      "An HR management platform that centralizes employee records, attendance, leave, overtime, approvals and payroll workflows.",
+    work: "Developed backend APIs, database queries and HR business logic. Integrated employee and organization data across modules and contributed to frontend development, including payroll features and API integration.",
     decisions:
-      "My integration work focused on the employee and organization records that different workflows use. For each connection, the interface and the backend needed to agree on who can view or approve a request.",
+      "Established shared employee and organization data structures with consistent API contracts and role-based permissions across HR workflows.",
     challenge:
-      "Attendance, leave and overtime have different rules, yet they share employee data and approval permissions. A change in one workflow needs to stay consistent with the others.",
+      "Maintaining consistent employee records, business rules and approval workflows across attendance, leave, overtime and payroll.",
     result:
-      "The system connects employee and branch records with attendance, leave, overtime and official business requests. It also supports approvals and integrates with payroll and accounting.",
-    stack: [],
+      "Connected core HR modules through shared employee and branch records, supporting approvals and integration with payroll and accounting.",
+    stack: ["Node.js", "Express.js", "Next.js", "Material UI", "Zustand"],
   },
   {
     slug: "angkasangga",
@@ -73,7 +73,7 @@ export const projects = [
     role: "Frontend Developer",
     status: "Completed",
     overview:
-      "A registration platform for a party-list organization to collect supporter registrations in one place.",
+      "A mobile-friendly sign-up form for supporters of a Philippine party-list organization.",
     work: "I built the registration screens, forms and validation, created reusable UI components and connected the frontend to the API.",
     decisions:
       "I used reusable components for form controls and responsive layouts so the same registration flow could work across screen sizes.",
@@ -85,113 +85,73 @@ export const projects = [
   },
 ] as const;
 
-export const practices = [
-  [
-    "Frontend Development",
-    "I build responsive web interfaces using React, Next.js, and TypeScript, focusing on reusable components, maintainable code, and a consistent user experience.",
-  ],
-  [
-    "Backend & API Design",
-    "I develop REST APIs and backend services with clear request structures, validation, business logic, database integration, and predictable error responses.",
-  ],
-  [
-    "Security & Data Management",
-    "I implement input validation, authentication, session management, role-based access control, and reliable database operations.",
-  ],
-  [
-    "Testing & Quality",
-    "I write automated tests using Vitest to verify application behavior, API functionality, and business rules.",
-  ],
-  [
-    "Deployment & Maintenance",
-    "I deploy and maintain applications on Linux environments using Docker, Nginx, PM2, and DigitalOcean.",
-  ],
-  [
-    "Collaboration & Technical Support",
-    "I collaborate with developers, explain system workflows, assist with API integrations, review implementation approaches, and help troubleshoot technical issues.",
-  ],
-] as const;
-
 export const jobs = [
   {
-    role: "System Architect / Developer",
+    role: "System Architect (Hands-On Development & Deployment)",
     company: "GenSys Technologies Corp.",
+    location: "Ortigas, Pasig City",
     dates: "October 2025 – September 2026",
-    summary:
-      "Designed and developed backend services, REST APIs, and web applications. Worked on system architecture, third-party integrations, database operations, and application deployment.",
     details: [
-      "Developed backend APIs and services using Node.js, TypeScript, Express, NestJS, and Hono.",
-      "Built web application interfaces using React and Next.js.",
-      "Developed a Python-based OCR service using FastAPI.",
-      "Worked with SQL Server databases and stored procedures.",
-      "Integrated external services, including SMS and payment providers.",
-      "Managed deployments and server configurations.",
+      "Worked with the CTO on system architecture. Added tables and wrote migrations to extend the core database schema while preserving data integrity.",
+      "Built two full-stack applications, a **Payment Platform** and a **Game Back Office**, with **React and Next.js** to simplify payment processing and daily operations.",
+      "Designed and built a containerized **OCR service in Python (FastAPI)**, a **Backoffice API (Express.js)** and a **Players API (NestJS)** for secure integration with third-party client databases.",
+      "Integrated third-party **payment gateways** and **SMS services**. Handled webhooks, transaction status updates, automated alerts and payment verification.",
+      "Deployed and maintained applications on a private Ubuntu server provisioned by the NOC team. Used **Docker** for Python services, **PM2** for Node.js and web processes, and **Nginx** for reverse proxy routing and SSL/TLS.",
     ],
   },
   {
-    role: "Full Stack Developer",
-    company: "Venture Protect Management and Consultancy Inc.",
+    role: "Full Stack Developer (End of Contract)",
+    company: "Venture Protect Management & Consultancy Inc.",
+    location: "Ortigas, Pasig City",
     dates: "June 2024 – August 2025",
-    summary:
-      "Developed and maintained full-stack web applications, backend services, and third-party integrations. Worked across frontend development, backend implementation, database operations, and deployment.",
     details: [
-      "Developed frontend applications using React and Next.js.",
-      "Built backend services and REST APIs using Go.",
-      "Integrated third-party payment providers.",
-      "Developed and maintained SQL Server stored procedures.",
-      "Implemented real-time communication using Socket.IO.",
-      "Managed application deployment using Docker, Linux, DigitalOcean, and Nginx.",
+      "Built a responsive **Game Landing Page** that integrated third-party games and guided players through onboarding and game access.",
+      "Developed a full-stack **Payment Platform** with **React and Next.js** to process transactions securely through payment gateways.",
+      "Designed and built real-time **Player and Backoffice APIs** with **Go, Express.js and Socket.IO** for live operations monitoring and instant data updates.",
+      "Updated **Microsoft SQL Server (MSSQL)** schemas, wrote and maintained **stored procedures** and **optimized SQL queries** to improve application performance and speed up reporting.",
+      "Managed deployments and kept applications running on Ubuntu using **Docker**, **Nginx** reverse proxies and **PM2** for process management.",
     ],
   },
   {
     role: "Application Developer",
     company: "DFNN Inc.",
+    location: "BGC, Taguig City",
     dates: "December 2021 – June 2024",
-    summary:
-      "Developed and maintained web applications for gaming platforms and raffle systems, working on frontend interfaces, backend services, and third-party API integrations.",
     details: [
-      "Developed frontend applications using React and Next.js.",
-      "Built backend services using Node.js and Express.",
-      "Implemented REST APIs and third-party integrations.",
-      "Integrated payment providers.",
-      "Developed real-time features using Socket.IO.",
-      "Maintained and enhanced existing web applications.",
-      "Assisted with technical guidance and developer collaboration.",
+      "Built a **Gaming Platform** and **Raffle System** with **ASP.NET**. Integrated third-party **games**, **payment gateways**, **Telegram** and **SMS notifications**.",
+      "Developed a **Game Providers Backoffice** and a **multilingual Gaming Landing Page** with **React**. Implemented Google Analytics 4 (GA4) event tracking, localization and real-time monitoring of gaming transactions.",
+      "Designed and built a real-time **Game API** with **Express.js** and **Socket.IO** to process player events with low latency and synchronize game state.",
+      "Provided production support by debugging and resolving issues in live gaming and payment modules.",
     ],
   },
   {
     role: "IT Programmer",
-    company: "Fujitsu Die Tech Philippines",
+    company: "Fujitsu Die Tech Phils.",
+    location: "Laguna Technopark, Biñan City",
     dates: "June 2021 – December 2021",
-    summary:
-      "Worked on internal business applications, particularly HRIS-related features and attendance management functionality.",
     details: [
-      "Developed and maintained HRIS attendance features.",
-      "Worked on frontend functionality using Vue.js.",
-      "Developed backend features using Laravel and PHP.",
-      "Implemented database queries and data handling.",
-      "Troubleshot and maintained existing applications.",
+      "Developed and maintained an Attendance System with **Vue.js**, **PHP (Laravel)** and **PostgreSQL** to improve the accuracy of employee time tracking and reporting.",
+      "Supported, debugged and enhanced critical **Production & Warehouse Systems** to minimize operational downtime.",
     ],
   },
   {
     role: "Application Developer",
     company: "Gruppo EMS Inc.",
+    location: "Laguna Technopark, Biñan City",
     dates: "October 2019 – June 2021",
-    summary:
-      "Developed and maintained internal web applications supporting company operations and employee-related processes.",
     details: [
-      "Developed and maintained internal web applications.",
-      "Worked on telephone directory and HRIS-related applications.",
-      "Supported Daily Time Record (DTR) application maintenance.",
-      "Developed frontend functionality using JSP and JavaScript.",
-      "Created and maintained database queries.",
-      "Troubleshot application issues and implemented enhancements.",
+      "Built an internal **Directory System** from the ground up using **Java (JSP), JavaScript and MySQL** to streamline employee lookup and organizational communication.",
+      "Resolved technical issues and corrected data in core **HRIS modules** for **attendance, leave management and payroll**.",
+      "Led onboarding and training sessions to teach new employees how to navigate the HRIS and complete common tasks.",
     ],
   },
 ];
 
 export const skills = {
   Frontend: [
+    "HTML",
+    "CSS",
+    "JavaScript",
     "React",
     "Next.js",
     "Vue.js",
@@ -209,22 +169,32 @@ export const skills = {
     "Go",
     "Python",
     "FastAPI",
+    "ASP.NET",
+    "Java (Java Server Page)",
   ],
   Data: ["PostgreSQL", "SQL Server", "MySQL", "Redis", "Prisma", "Kysely"],
-  "DevOps & testing": [
+  Integrations: [
+    "Game Providers",
+    "Payment Gateways",
+    "SMS Gateways",
+    "Telegram Bot/API",
+    "Google Analytics 4 (GA4)",
+  ],
+  "Architecture & Design": [
+    "System Architecture",
+    "RESTful & Real-Time APIs (Socket.IO)",
+    "Containerization",
+    "Third-Party Game & Payment Integrations",
+    "Database Schema Extension",
+  ],
+  "Deployment & Infra": [
     "Docker",
-    "Linux",
     "Nginx",
     "PM2",
-    "DigitalOcean",
+    "Linux/Ubuntu",
     "Git",
-    "Vitest",
-  ],
-  "Security & integrations": [
-    "JWT",
-    "RBAC",
-    "Socket.IO",
-    "Payment integrations",
-    "SMS integrations",
+    "Cloudflare",
+    "Digital Ocean",
+    "CI/CD (Familiar)",
   ],
 };

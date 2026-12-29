@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { motion, MotionConfig } from "motion/react";
 import { ThemeProvider, useTheme } from "next-themes";
@@ -10,7 +11,7 @@ import { Button } from "./ui/button";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system">
+    <ThemeProvider attribute="class" defaultTheme="dark">
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
   );
@@ -34,10 +35,13 @@ export function ThemeSwitch() {
 }
 
 export function MobileMenu({ children }: { children: ReactNode }) {
+  const trigger = useRef<HTMLButtonElement>(null);
+
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <Button
+          ref={trigger}
           className="md:hidden"
           size="icon"
           variant="ghost"
@@ -48,7 +52,15 @@ export function MobileMenu({ children }: { children: ReactNode }) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/30" />
-        <Dialog.Content asChild aria-describedby={undefined}>
+        <Dialog.Content
+          asChild
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            // Restoring focus must not interrupt scrolling to the selected section.
+            event.preventDefault();
+            trigger.current?.focus({ preventScroll: true });
+          }}
+        >
           <motion.div
             initial={{ y: -12 }}
             animate={{ y: 0 }}
@@ -73,6 +85,17 @@ export function MobileMenu({ children }: { children: ReactNode }) {
   );
 }
 
+export function HeaderLink({
+  href,
+  ...props
+}: ComponentProps<"a"> & { href: string }) {
+  // Native anchors scroll even when the current fragment is selected again.
+  const pathname = usePathname();
+  if (pathname === "/") return <a href={href} {...props} />;
+
+  return <Link href={href} {...props} />;
+}
+
 export function MenuLink({
   href,
   children,
@@ -82,38 +105,56 @@ export function MenuLink({
 }) {
   return (
     <Dialog.Close asChild>
-      <Link href={href}>{children}</Link>
+      <HeaderLink href={href}>{children}</HeaderLink>
     </Dialog.Close>
   );
 }
 
-export function CopyEmail({ email }: { email: string }) {
-  const [message, setMessage] = useState("");
+export function CopyContact({ value, label }: { value: string; label: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+
   useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(""), 3000);
+    if (status === "idle") return;
+    const timer = setTimeout(() => setStatus("idle"), 3000);
     return () => clearTimeout(timer);
-  }, [message]);
+  }, [status]);
+
   async function copy() {
     try {
-      await navigator.clipboard.writeText(email);
-      setMessage("Copied");
+      await navigator.clipboard.writeText(value);
+      setStatus("copied");
     } catch {
-      setMessage("Select the email to copy it manually.");
+      setStatus("failed");
     }
   }
+
+  const copied = status === "copied";
   return (
-    <Button variant="outline" onClick={copy}>
-      <motion.span
-        className="flex items-center gap-2"
-        key={message}
-        initial={{ y: 2 }}
-        animate={{ y: 0 }}
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        className="max-sm:size-11 max-sm:p-0 data-[copied=true]:border-accent/60 data-[copied=true]:text-accent"
+        onClick={copy}
+        aria-label={label}
+        title={label}
+        data-copied={copied}
       >
-        {message === "Copied" ? <Check /> : <Copy />}
-        <span aria-live="polite">{message || "Copy email"}</span>
-      </motion.span>
-    </Button>
+        <motion.span
+          key={status}
+          initial={copied ? { scale: 0.6, rotate: -20 } : false}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 420, damping: 17 }}
+        >
+          {copied ? <Check /> : <Copy />}
+        </motion.span>
+        <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
+      </Button>
+      <span role="status" className={status === "failed" ? "basis-full text-sm text-muted" : "sr-only"}>
+        {copied && "Copied to clipboard"}
+        {status === "failed" && "Select the text and copy it manually."}
+      </span>
+    </>
   );
 }
 
@@ -155,4 +196,23 @@ export function ScrollEffects() {
     };
   }, []);
   return null;
+}
+
+const manilaTime = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Asia/Manila",
+});
+
+export function ManilaTime() {
+  const [time, setTime] = useState("UTC+8");
+
+  useEffect(() => {
+    const update = () => setTime(manilaTime.format(new Date()));
+    update();
+    const timer = setInterval(update, 10000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return <span className="min-w-[8ch]">{time}</span>;
 }

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import { InlineEmphasis } from "@/components/inline-emphasis";
+import { ProjectScreens } from "@/components/project-screens";
+import { Button } from "@/components/ui/button";
 import { ConfidentialityNotice } from "@/components/confidentiality-notice";
 
 type Props = PageProps<"/work/[slug]">;
@@ -32,23 +35,33 @@ export default async function CaseStudy(props: Props) {
       <div className="flex gap-5 flex-wrap my-8 label">
         {project.role} · {project.status} · {project.category}
       </div>
-      <ConfidentialityNotice />
+      {"website" in project ? (
+        <>
+          <Button asChild>
+            <a href={project.website} target="_blank" rel="noopener noreferrer">
+              Visit website <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+          <ProjectScreens screens={project.screens} />
+        </>
+      ) : (
+        <ConfidentialityNotice />
+      )}
       <div className="rows py-16">
         {Object.entries({
-          "My responsibilities": project.work,
+          "What I built": project.work,
           "Technical decisions": project.decisions,
           Challenges: project.challenge,
           Results: project.result,
           "Technology stack": project.stack.join(", "),
-        }).map(
-          ([title, body]) =>
-            body && (
-              <section data-reveal className="split" key={title}>
-                <h2 className="text-2xl">{title}</h2>
-                <p className="text-lg">{body}</p>
-              </section>
-            ),
-        )}
+        }).map(([title, body]) => (
+          <section data-reveal className="split" key={title}>
+            <h2 className="text-2xl">{title}</h2>
+            <p className="text-lg">
+              <InlineEmphasis text={body} />
+            </p>
+          </section>
+        ))}
       </div>
       <Link
         data-reveal

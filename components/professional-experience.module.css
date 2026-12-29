@@ -1,0 +1,256 @@
+.entry {
+  --axis: 0.5rem;
+  --marker: 0.65rem;
+  --line-height: 100%;
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 2rem;
+}
+
+.entry:not(:last-child) {
+  padding-bottom: 1.5rem;
+}
+
+.entry:last-child {
+  --line-height: calc(100% - var(--marker));
+}
+
+.entry::before,
+.entry::after {
+  content: "";
+  position: absolute;
+  top: var(--marker);
+  left: var(--axis);
+  background: var(--rule);
+}
+
+.entry::before {
+  width: 1px;
+  height: var(--line-height);
+}
+
+.entry:last-child:has(details:not([open]))::before {
+  content: none;
+}
+
+.entry::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  translate: -50% -50%;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.entry:has(details[open])::after {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.dates {
+  color: var(--secondary);
+  font:
+    500 0.8125rem/1.3rem var(--font-geist-mono),
+    monospace;
+}
+
+.entry:has(details[open]) .dates {
+  color: var(--accent);
+}
+
+.role {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+.role[open] {
+  background:
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--primary) 7%, transparent),
+      transparent 55%
+    ),
+    var(--paper);
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--rule));
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.role[open] .toggle,
+.role summary:is(:hover, :focus-visible) .toggle {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.role[open] .toggle {
+  rotate: 45deg;
+}
+
+@media (min-width: 960px) {
+  .entry {
+    --axis: 17rem;
+    --marker: 2.5rem;
+    padding-left: 0;
+    grid-template-columns: 15.5rem 1fr;
+    gap: 3.5rem;
+  }
+
+  .dates {
+    padding-top: calc(var(--marker) - 0.65rem);
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle,
+  .role,
+  .entry::after {
+    transition:
+      rotate 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .role::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      opacity: 0;
+      transition:
+        block-size 260ms ease,
+        opacity 200ms ease,
+        content-visibility 260ms allow-discrete;
+    }
+
+    .role[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+.progress {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Each segment spans exactly one job, even while its details expand. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --job) and
+    (animation-range: entry-crossing 0% entry-crossing 100%) {
+    .entry {
+      view-timeline-name: --job;
+      view-timeline-inset: 0 calc(35% + var(--marker));
+    }
+
+    .entry:has(details[open]) .progress {
+      display: block;
+      top: var(--marker);
+      left: var(--axis);
+      width: 2px;
+      height: var(--line-height);
+      translate: -50% 0;
+      view-timeline-name: --line;
+      view-timeline-inset: 0 35%;
+    }
+
+    .progress::before,
+    .progress::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+      animation: trace linear both;
+      animation-timeline: --line;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .progress::before {
+      inset: 0;
+      transform-origin: top;
+    }
+
+    .progress::after {
+      animation-name: travel;
+      width: 0.5rem;
+      height: 0.5rem;
+      left: 50%;
+      translate: -50% -50%;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 2px var(--primary);
+    }
+
+    .entry:has(details[open])::after {
+      animation: milestone ease-out forwards;
+      animation-timeline: --job;
+      animation-range: entry-crossing -12px entry-crossing 52px;
+    }
+
+    .role:not(:focus-within) {
+      animation: arrive ease-out backwards;
+      animation-timeline: --job;
+      animation-range: entry-crossing -120px entry-crossing 0px;
+    }
+  }
+}
+
+@keyframes trace {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes travel {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  5%,
+  95% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes milestone {
+  35% {
+    scale: 1.45;
+    background: var(--accent);
+  }
+  to {
+    scale: 1;
+    background: var(--accent);
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.65;
+    translate: 0 14px;
+  }
+}

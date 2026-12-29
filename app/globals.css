@@ -1,24 +1,29 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-:root {
-  --bg: #fafaf9;
-  --ink: #0f172a;
-  --secondary: #475569;
-  --accent: #183b66;
-  --rule: #d7dee6;
-  --paper: #fff;
-}
+:root,
 .dark {
-  --bg: #0b1120;
-  --ink: #f1f5f9;
-  --secondary: #a5b5c9;
-  --accent: #93c5fd;
-  --rule: #2b3b51;
-  --paper: #111b2e;
+  --bg: #071a14;
+  --paper: #0d261d;
+  --primary: #10b981;
+  --accent: #34d399;
+  --ink: #ecfdf5;
+  --secondary: #adc9be;
+  --rule: #28493c;
+}
+.light {
+  --bg: #f5fbf8;
+  --paper: #ffffff;
+  --primary: #047857;
+  --accent: #066449;
+  --ink: #071a14;
+  --secondary: #405e52;
+  --rule: #cadfd6;
 }
 @theme inline {
   --color-background: var(--bg);
-  --color-primary: var(--accent);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-foreground: var(--ink);
   --color-line: var(--rule);
   --color-surface: var(--paper);
   --color-muted: var(--secondary);
@@ -63,15 +68,20 @@
     color: var(--secondary);
     line-height: 1.6;
   }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
   nav a:hover,
   footer a:hover,
   article a:hover {
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 5px;
   }
 }
 .wrap {
-  width: min(1200px, 90%);
+  width: min(1080px, 89%);
   margin-inline: auto;
 }
 .label {
@@ -85,15 +95,13 @@
 .hero {
   display: grid;
   align-items: center;
-  gap: 2.5rem 0;
-  padding: clamp(4rem, 7vw, 6.4rem) 0 clamp(2.5rem, 4vw, 4rem);
+  gap: 2rem 0;
+  padding-block: clamp(3rem, 5.4vw, 5.5rem);
 }
 .hero h1 {
-  max-width: 11em;
-}
-.diagram {
-  display: none;
-  color: var(--accent);
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  letter-spacing: -0.075em;
+  line-height: 0.98;
 }
 .section {
   border-top: 1px solid var(--rule);
@@ -113,11 +121,11 @@
 }
 @media (min-width: 768px) {
   .hero {
-    grid-template-columns: 60% 40%;
+    grid-template-columns: 56% 44%;
+    column-gap: 0;
   }
-  .diagram {
-    display: block;
-    width: 100%;
+  .hero-copy {
+    padding-right: 1rem;
   }
   .split {
     grid-template-columns: 36% 1fr;
@@ -125,20 +133,13 @@
 }
 @media (max-width: 767px) {
   .hero h1 {
-    font-size: clamp(2.15rem, 9.8vw, 4.5rem);
+    font-size: clamp(2.8rem, 14vw, 5rem);
   }
 }
 @keyframes rise-in {
   from {
     opacity: 0;
     translate: 0 16px;
-  }
-}
-
-@keyframes assemble-layer {
-  from {
-    opacity: 0;
-    translate: 0 -36px;
   }
 }
 
@@ -159,24 +160,11 @@
   .hero > :last-child {
     animation-delay: 320ms;
   }
-  .stack-layer {
-    animation: assemble-layer 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  .project-card {
-    transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-  }
   .project-arrow {
     transition: translate 220ms ease;
   }
   .project-card:is(:hover, :focus-within) .project-arrow {
     translate: 3px -3px;
-  }
-  @media (min-width: 640px) and (hover: hover) {
-    .project-card:is(:hover, :focus-within) {
-      translate: 0 -4px;
-      border-color: var(--accent);
-      box-shadow: 0 12px 24px -12px rgb(15 23 42 / 20%);
-    }
   }
   @supports (animation-timeline: scroll(root)) {
     .scroll-progress {
@@ -190,11 +178,16 @@
       animation-timeline: scroll(root);
     }
     @keyframes scroll-progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
     }
   }
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 50%) {
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% entry 50%) {
     [data-reveal]:not(:focus-within) {
       animation: scroll-reveal ease-out backwards;
       animation-timeline: view();
@@ -206,44 +199,18 @@
         transform: translateY(32px);
       }
     }
-    @media (640px <= width < 1024px) {
-      .project-card:nth-child(even):not(:focus-within) {
-        animation-range: entry 10% entry 70%;
-      }
-    }
-    @media (min-width: 1024px) {
-      .project-card:nth-child(3n + 2):not(:focus-within) {
-        animation-range: entry 10% entry 70%;
-      }
-      .project-card:nth-child(3n):not(:focus-within) {
-        animation-range: entry 20% entry 80%;
-      }
-    }
   }
   [data-slot="button"] {
-    transition: scale 150ms ease, opacity 150ms ease, background-color 150ms ease;
+    transition:
+      scale 150ms ease,
+      opacity 150ms ease,
+      background-color 150ms ease;
   }
   [data-slot="button"]:active {
     scale: 0.97;
   }
   html {
     scroll-behavior: smooth;
-  }
-  @supports (interpolate-size: allow-keywords) {
-    .practice::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      opacity: 0;
-      transition:
-        block-size 300ms ease,
-        opacity 200ms ease,
-        content-visibility 300ms allow-discrete;
-    }
-    .practice[open]::details-content {
-      block-size: auto;
-      opacity: 1;
-    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -252,5 +219,55 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.talk-link {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.talk-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  translate: 0 100%;
+}
+.talk-link:is(:hover, :focus-visible, :active) {
+  color: var(--bg);
+  opacity: 1;
+}
+.talk-link:is(:hover, :focus-visible, :active)::before {
+  translate: 0;
+}
+#contact dl > div:is(:hover, :focus-within) dt svg {
+  color: var(--accent);
+}
+#contact dl [data-slot="button"]:is(:hover, :focus-visible, :active) {
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .talk-link::before,
+  .talk-link svg,
+  #contact a svg,
+  #contact dt svg {
+    transition:
+      translate 220ms ease,
+      color 180ms ease,
+      rotate 220ms ease;
+  }
+  .talk-link:is(:hover, :focus-visible) svg,
+  #contact a:not([data-slot]):is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+  #contact a[data-slot]:is(:hover, :focus-visible) svg {
+    rotate: -10deg;
+    translate: 0 -2px;
+  }
+  #contact dl > div:is(:hover, :focus-within) dt svg {
+    rotate: -12deg;
   }
 }

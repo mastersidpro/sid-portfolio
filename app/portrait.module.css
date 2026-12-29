@@ -1,0 +1,74 @@
+.portrait {
+  position: relative;
+  isolation: isolate;
+  width: 94%;
+  max-width: 27rem;
+  justify-self: center;
+  margin-block: 0.75rem;
+}
+
+/* The offset mat stays behind the print, including during the hero reveal. */
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, var(--accent), var(--primary));
+  rotate: 5deg;
+}
+
+.print {
+  padding: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--rule));
+  border-radius: 1.5rem;
+  background: var(--paper);
+  box-shadow: 0 16px 36px rgb(0 20 12 / 18%);
+  rotate: -1.5deg;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.95rem;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(
+    to top right,
+    rgb(3 22 15 / 80%),
+    transparent 58%
+  );
+}
+
+.lettering {
+  position: absolute;
+  z-index: 1;
+  bottom: 5%;
+  left: 5%;
+  width: 26%;
+  color: white;
+  rotate: -8deg;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait::before,
+  .print,
+  .photo img {
+    transition:
+      rotate 450ms ease,
+      scale 450ms ease;
+  }
+  .portrait:hover::before {
+    rotate: 2deg;
+  }
+  .portrait:hover .print {
+    rotate: 0deg;
+  }
+  .portrait:hover img {
+    scale: 1.045;
+  }
+}

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ProjectCard } from "@/data/case-studies";
 import { trackPointer } from "./pointer-light";
+import styles from "./projects.module.css";
 import { ProjectScreens } from "./project-screens";
 
 const initialCount = 5;
@@ -22,21 +23,18 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
             <li
               key={slug}
               onPointerMove={trackPointer}
-              className="project-card group relative grid items-center gap-5 py-7 first:pt-0 md:grid-cols-[2fr_3fr] md:gap-10"
+              className={styles.project}
             >
               {screens && <ProjectScreens screens={screens} preview />}
               <div>
-                <span className="text-sm text-muted">{category}</span>
+                <span className={styles.category}>{category}</span>
                 <h3 className="mt-1 text-2xl">
-                  <Link
-                    href={"/work/" + slug}
-                    className="inline-flex items-start gap-2 after:absolute after:inset-0 group-hover:text-accent group-hover:underline underline-offset-4"
-                  >
+                  <Link href={"/work/" + slug} className={styles.link}>
                     {title}
                     <ArrowUpRight
                       aria-hidden="true"
                       size={20}
-                      className="project-arrow mt-1 shrink-0"
+                      className={styles.arrow}
                     />
                   </Link>
                 </h3>

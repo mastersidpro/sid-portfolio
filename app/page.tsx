@@ -17,10 +17,15 @@ export default function Home() {
     <div className="wrap">
       <section className="hero" id="about">
         <div className="hero-copy">
-          <h1 className="mb-6 font-bold">
+          <h1 className="mb-9 font-bold">
             Full-stack
             <br />
-            developer<span className="text-accent">.</span>
+            <span className={styles.headline}>
+              developer<span className="text-accent">.</span>
+              <svg aria-hidden="true" viewBox="0 0 260 14" fill="currentColor">
+                <path d="M1 11C59 0 171-3 247 5Q266 8 256 10C181 4 76 8 9 13Z" />
+              </svg>
+            </span>
           </h1>
           <p className="max-w-[32rem] text-pretty text-lg lg:text-xl">
             {profile.intro}

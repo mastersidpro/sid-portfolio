@@ -131,3 +131,32 @@
     stroke-dashoffset: 0;
   }
 }
+
+.headline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.headline svg {
+  position: absolute;
+  width: 96%;
+  left: 0;
+  top: 98%;
+  color: var(--primary);
+  rotate: -1deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headline svg {
+    animation: underline 480ms ease-out 250ms backwards;
+  }
+}
+
+@keyframes underline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

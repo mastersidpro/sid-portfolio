@@ -1,4 +1,5 @@
-import { CodeXml, Download } from "lucide-react";
+import Image from "next/image";
+import { Download } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { HeaderLink, MenuLink } from "./controls";
 import { Button } from "./ui/button";
@@ -29,16 +30,7 @@ export function BrandLink({ placement }: { placement: "header" | "footer" }) {
           : "inline-flex items-center gap-3 text-lg font-bold tracking-tight text-foreground no-underline"
       }
     >
-      <CodeXml
-        aria-hidden="true"
-        size={header ? 34 : 36}
-        strokeWidth={3}
-        className={
-          header
-            ? "text-accent"
-            : "size-9 rounded-lg bg-[#071a14] p-1.5 text-emerald-400 ring-1 ring-line"
-        }
-      />
+      <Image src="/icon.svg" width={36} height={36} alt="" unoptimized />
       <span>{profile.name}</span>
     </HeaderLink>
   );

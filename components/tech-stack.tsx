@@ -1,3 +1,4 @@
+import styles from "./tech-stack.module.css";
 import { PortfolioSection } from "./portfolio-section";
 import {
   CodeXml,
@@ -103,11 +104,11 @@ const icons: Record<string, [IconType, string]> = {
   "CI/CD (Familiar)": [GitBranch, "text-primary"],
 };
 
-export function SkillBadge({ name }: { name: string }) {
+function SkillBadge({ name }: { name: string }) {
   const [Icon, color] = icons[name] ?? [CodeXml, "text-primary"];
   return (
-    <li className="skill-badge inline-flex max-w-full items-center gap-2 rounded-3xl border border-line bg-surface px-3 py-2 text-sm font-medium">
-      <Icon aria-hidden="true" className={`size-5 shrink-0 ${color}`} />
+    <li className={styles.skill}>
+      <Icon aria-hidden="true" className={color} />
       {name}
     </li>
   );
@@ -116,16 +117,12 @@ export function SkillBadge({ name }: { name: string }) {
 export function TechStack() {
   return (
     <PortfolioSection id="skills" title="Skills">
-      <dl className="divide-y divide-line">
+      <dl className={styles.skills}>
         {Object.entries(skills).map(([category, tools]) => (
-          <div
-            key={category}
-            data-reveal
-            className="grid gap-3 py-5 first:pt-0 last:pb-0 md:grid-cols-[13rem_1fr] md:gap-6"
-          >
-            <dt className="font-semibold md:pt-2">{category}</dt>
+          <div key={category} data-reveal>
+            <dt>{category}</dt>
             <dd>
-              <ul className="flex flex-wrap gap-2">
+              <ul>
                 {tools.map((tool) => (
                   <SkillBadge key={tool} name={tool} />
                 ))}

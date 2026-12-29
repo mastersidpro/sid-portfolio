@@ -1,0 +1,64 @@
+.skills > div {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1.35rem;
+}
+
+.skills > div:first-child {
+  padding-top: 0;
+}
+
+.skills > div + div {
+  border-top: 1px solid var(--rule);
+}
+
+.skills dt {
+  font-weight: 600;
+  padding-top: 0.4rem;
+}
+
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.skill svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .skills > div {
+    grid-template-columns: 13rem 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill {
+    transition:
+      translate 200ms,
+      color 200ms;
+  }
+  .skill svg {
+    transition: transform 340ms cubic-bezier(0.2, 1.7, 0.45, 1);
+  }
+  .skill:is(:hover, :active) {
+    translate: 0 -3px;
+    color: var(--accent);
+  }
+  .skill:is(:hover, :active) svg {
+    transform: rotate(-12deg) scale(1.18);
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { PortfolioSection } from "./portfolio-section";
-import { Button } from "@/components/ui/button";
+import styles from "./projects.module.css";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import type { ProjectCard } from "@/data/case-studies";
@@ -31,37 +31,25 @@ export function SelectedWork({ projects }: { projects: ProjectCard[] }) {
       id="work"
       title="Selected work"
       controls={
-        <div className="flex flex-wrap items-center gap-4">
-          <div
-            className="flex flex-wrap gap-1"
-            role="group"
-            aria-label="Work type"
-          >
+        <div className={styles.controls}>
+          <div className={styles.filters} role="group" aria-label="Work type">
             {categories.map((name) => (
-              <Button
-                size="sm"
+              <button
                 key={name}
-                variant={category === name ? "default" : "ghost"}
                 type="button"
                 aria-pressed={category === name}
                 onClick={() => setCategory(name)}
-                className="max-sm:px-2 max-sm:text-xs aria-[pressed=false]:hover:bg-muted/10"
               >
                 {name}
-              </Button>
+              </button>
             ))}
           </div>
-          <label className="flex h-10 w-full items-center gap-2 rounded-full border border-line bg-surface px-4 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary sm:w-52">
-            <Search
-              size={17}
-              aria-hidden="true"
-              className="shrink-0 text-muted"
-            />
+          <label className={styles.search}>
+            <Search size={17} aria-hidden="true" />
             <input
               type="search"
               aria-label="Search by project or technology"
               placeholder="Search projects"
-              className="min-w-0 flex-1 text-sm placeholder:text-muted focus:outline-hidden"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />

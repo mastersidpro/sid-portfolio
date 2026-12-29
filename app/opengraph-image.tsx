@@ -10,8 +10,8 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#071A14",
-        color: "#ECFDF5",
+        background: "#091e1a",
+        color: "#f1f8ef",
         padding: 80,
         width: "100%",
         height: "100%",
@@ -22,7 +22,7 @@ export default function Image() {
       <div style={{ fontSize: 98, letterSpacing: -5, lineHeight: 1.02 }}>
         {profile.headline}
       </div>
-      <span style={{ color: "#34D399" }}>{profile.role}</span>
+      <span style={{ color: "#50e1ae" }}>{profile.role}</span>
     </div>,
     size,
   );

@@ -3,19 +3,19 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Icon } from "@/components/ui/icon";
 
-import { BrandLink, SectionLinks } from "@/components/site-navigation";
-import { ContactFooter } from "@/components/contact-footer";
+import { BrandLink, SectionLinks } from "@/components/site-navigation/site-navigation";
+import { ContactFooter } from "@/components/contact-footer/contact-footer";
 import { LexiWidget } from "@/components/lexi/lexi-widget";
 import { profile } from "@/data/portfolio";
 import { site } from "@/lib/site";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button/button";
 import {
   HeaderLink,
   Providers,
   MobileMenu,
   MenuLink,
 } from "@/components/controls";
-import styles from "@/components/site-navigation.module.css";
+import styles from "@/components/site-navigation/site-navigation.module.css";
 import { ThemeSwitch } from "@/components/theme-switch";
 import "./globals.css";
 

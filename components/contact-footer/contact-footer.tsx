@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import styles from "./contact-footer.module.css";
 import Link from "next/link";
-import { Icon } from "./ui/icon";
+import { Icon } from "@/components/ui/icon";
 import { profile } from "@/data/portfolio";
-import { ContactForm } from "./contact/contact-form";
-import { ContactMethods } from "./contact/contact-methods";
-import { CopyrightYear, HeaderLink } from "./controls";
-import { BrandLink, DownloadCV, SectionLinks } from "./site-navigation";
+import { ContactForm } from "@/components/contact/contact-form/contact-form";
+import { ContactMethods } from "@/components/contact/contact-methods/contact-methods";
+import { CopyrightYear, HeaderLink } from "@/components/controls";
+import { BrandLink, DownloadCV, SectionLinks } from "@/components/site-navigation/site-navigation";
 
 const socialLinks = [
   { label: "GitHub", href: profile.socials.GitHub, icon: "github" },

@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
 import { ArrowUp, BotMessageSquare, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button/button";
 import { maxMessageLength } from "@/lib/lexi/limits";
 import { Conversation } from "./conversation";
 import { useLexi } from "./use-lexi";

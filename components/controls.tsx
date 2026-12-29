@@ -1,7 +1,7 @@
 "use client";
 
-import contactStyles from "./contact/contact-methods.module.css";
-import styles from "./site-navigation.module.css";
+import contactStyles from "@/components/contact/contact-methods/contact-methods.module.css";
+import styles from "@/components/site-navigation/site-navigation.module.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -16,7 +16,7 @@ import { motion, MotionConfig } from "motion/react";
 import { ThemeProvider } from "next-themes";
 import { Icon } from "@/components/ui/icon";
 import { X, Check } from "lucide-react";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button/button";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (

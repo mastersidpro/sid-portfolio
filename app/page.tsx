@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { Icon } from "@/components/ui/icon";
 
-import { DownloadCV } from "@/components/site-navigation";
+import { DownloadCV } from "@/components/site-navigation/site-navigation";
 import { ManilaTime } from "@/components/controls";
 import { PortraitFrame } from "@/components/pointer-light";
 import { SelectedWork } from "@/components/selected-work";
-import { TechStack } from "@/components/tech-stack";
-import { Button } from "@/components/ui/button";
+import { TechStack } from "@/components/tech-stack/tech-stack";
+import { Button } from "@/components/ui/button/button";
 import { projectCards } from "@/data/case-studies";
-import { ProfessionalExperience } from "@/components/professional-experience";
+import { ProfessionalExperience } from "@/components/professional-experience/professional-experience";
 import { profile } from "@/data/portfolio";
 import portrait from "@/public/assets/profile.jpg";
 import styles from "./portrait.module.css";

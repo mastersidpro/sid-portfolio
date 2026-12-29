@@ -1,6 +1,6 @@
-import { Icon, type IconName } from "../ui/icon";
+import { Icon, type IconName } from "@/components/ui/icon";
 import { profile } from "@/data/portfolio";
-import { CopyContact } from "../controls";
+import { CopyContact } from "@/components/controls";
 
 import styles from "./contact-methods.module.css";
 

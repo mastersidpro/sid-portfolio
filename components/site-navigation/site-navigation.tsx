@@ -3,8 +3,8 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/icon";
 
 import { profile } from "@/data/portfolio";
-import { HeaderLink, MenuLink } from "./controls";
-import { Button } from "./ui/button";
+import { HeaderLink, MenuLink } from "@/components/controls";
+import { Button } from "@/components/ui/button/button";
 
 const sections = [
   { label: "Work", href: "/#work" },

@@ -1,6 +1,6 @@
 import { skills } from "@/data/portfolio";
 import skillIcons from "@/data/skill-icons.json";
-import { PortfolioSection } from "./portfolio-section";
+import { PortfolioSection } from "@/components/portfolio-section";
 import styles from "./tech-stack.module.css";
 
 const icons: Record<string, { icon: string }> = skillIcons;

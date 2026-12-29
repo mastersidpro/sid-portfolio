@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
 import { InlineEmphasis } from "@/components/inline-emphasis";
 import { ProjectScreens } from "@/components/project-screens";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button/button";
 import { ConfidentialityNotice } from "@/components/confidentiality-notice";
 
 type Props = PageProps<"/work/[slug]">;

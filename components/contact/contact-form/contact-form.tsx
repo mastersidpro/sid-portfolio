@@ -5,10 +5,10 @@ import { Icon } from "@/components/ui/icon";
 import { CheckCircle2, LoaderCircle } from "lucide-react";
 import { motion } from "motion/react";
 import styles from "./contact-form.module.css";
-import { ContactFormFields, type FieldErrors } from "./contact-form-fields";
-import { prepareForm } from "./form-token";
+import { ContactFormFields, type FieldErrors } from "@/components/contact/contact-form-fields";
+import { prepareForm } from "@/components/contact/form-token";
 import { retryMessage } from "@/lib/retry";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button/button";
 import type { ContactFields } from "@/lib/validations/contact.schema";
 
 type Status = "idle" | "sending" | "sent" | "failed" | "unconfirmed";

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button/button";
 import type { ProjectCard } from "@/data/case-studies";
 import { trackPointer } from "./pointer-light";
 import styles from "./projects.module.css";

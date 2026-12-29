@@ -1,7 +1,7 @@
-import { PortfolioSection } from "./portfolio-section";
+import { PortfolioSection } from "@/components/portfolio-section";
 import { jobs } from "@/data/portfolio";
-import { ExperienceTimeline } from "./experience-timeline";
-import { InlineEmphasis } from "./inline-emphasis";
+import { ExperienceTimeline } from "@/components/experience-timeline";
+import { InlineEmphasis } from "@/components/inline-emphasis";
 import styles from "./professional-experience.module.css";
 
 export function ProfessionalExperience() {

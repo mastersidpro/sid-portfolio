@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { contactLimits } from "@/lib/validations/contact-limits";
 import type { ContactFields } from "@/lib/validations/contact.schema";
 import { SubjectSelect, subjects } from "./subject-select";
-import styles from "./contact-form.module.css";
+import styles from "@/components/contact/contact-form/contact-form.module.css";
 
 type FieldName = keyof ContactFields;
 export type FieldErrors = Partial<Record<FieldName, string>>;
